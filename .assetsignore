@@ -1,0 +1,6 @@
+.github/
+wrangler.toml
+package.json
+.gitignore
+.assetsignore
+DEPLOY.md

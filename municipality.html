@@ -1,0 +1,152 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Antalya Büyükşehir Belediyesi için pilot önerisi — toplama maliyetini düşürmek</title>
+<style>
+:root{--ink:#152521;--g:#0e5d50;--g2:#177c69;--line:#d8e7e1;--warn:#8a4b12;--warnbg:#fdf3e7}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f9f8;color:var(--ink);font:16px/1.72 'Segoe UI',Tahoma,Arial,sans-serif}
+header{background:linear-gradient(115deg,#0b413a,#177c69);color:#fff;padding:34px 7vw 28px}
+header .kick{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;margin-bottom:10px}
+h1{margin:0 0 10px;font-size:29px;line-height:1.3}
+header p{margin:6px 0;opacity:.95;font-size:14.5px;max-width:52em}
+main{max-width:1000px;margin:0 auto;padding:24px 6vw 64px}
+h2{color:var(--g);font-size:21px;margin:38px 0 6px;border-bottom:2px solid var(--line);padding-bottom:7px}
+h3{color:var(--g);font-size:16px;margin:20px 0 4px}
+p{margin:8px 0;font-size:15px}
+ul,ol{padding-inline-start:22px}li{margin:6px 0;font-size:15px}
+.lede{font-size:16.5px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--g);border-radius:10px;padding:14px 18px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
+.box{background:#fff;border:1px solid var(--line);border-radius:11px;padding:15px 17px}
+.box b{display:block;color:var(--g);font-size:14px;margin-bottom:4px}
+.box span{font-size:13.6px;color:#3b554f;line-height:1.62;display:block}
+.num{font-size:26px;font-weight:700;color:var(--g);line-height:1.2}
+.steps{counter-reset:s;margin:14px 0}
+.step{background:#fff;border:1px solid var(--line);border-radius:11px;padding:13px 16px 13px 52px;position:relative;margin-bottom:10px}
+.step:before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.step b{color:var(--g)}
+table{width:100%;border-collapse:collapse;background:#fff;margin:12px 0;font-size:14px;border:1px solid var(--line)}
+th{background:#eaf3ee;color:#0f3d2e;text-align:left;padding:9px 11px;border-bottom:2px solid #c9d8d0}
+td{padding:9px 11px;border-bottom:1px solid #e6eeea;vertical-align:top}
+tr:last-child td{border-bottom:0}
+.ask{background:#0e5d50;color:#fff;border-radius:12px;padding:18px 20px;margin:18px 0}
+.ask h3{color:#fff;margin:0 0 8px}
+.ask ul{padding-inline-start:20px}.ask li{font-size:15.5px}
+.ask .free{background:rgba(255,255,255,.15);border-radius:8px;padding:9px 12px;margin-top:10px;font-size:14.5px}
+.tl{position:relative;margin:16px 0 8px;padding-left:18px;border-left:3px solid #cfe3da}
+.tl div{margin:0 0 14px;position:relative}
+.tl div:before{content:'';position:absolute;left:-26px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--g);border:2px solid #fff}
+.tl b{color:var(--g);font-size:14.5px}
+.tl span{display:block;font-size:14px;color:#3b554f}
+details{background:#fff;border:1px solid var(--line);border-radius:9px;padding:11px 15px;margin-bottom:8px}
+details summary{cursor:pointer;font-weight:600;color:#12463a;font-size:14.6px}
+details p{font-size:14px;color:#33504a;margin:8px 0 2px}
+.warn{background:var(--warnbg);border:1px solid #eddcc4;border-radius:10px;padding:13px 16px;font-size:13.8px;color:#6d3d10;margin:20px 0}
+.dl{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}
+.dl a{background:var(--g);color:#fff;text-decoration:none;padding:9px 15px;border-radius:7px;font-size:13.6px}
+.dl a.alt{background:#e8f4f0;color:var(--g);border:1px solid #c6e0d6}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}
+.kpi{background:#fff;border:1px solid var(--line);border-top:3px solid var(--g);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.kpi b{display:block;color:var(--g);font-size:13px;margin-bottom:3px}
+footer{background:#fff;border-top:1px solid var(--line);padding:16px 6vw;font-size:12.5px;color:#517168}
+footer a{color:var(--g)}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:9px 6vw;font-size:13px}
+.top a{color:var(--g);text-decoration:none;margin-right:16px;font-weight:600}
+</style></head><body>
+<div class="top"><a href="index.html">← Ana sayfa</a><a href="municipality.html">Belediye</a><a href="investors.html">Yatırımcı (ayrı belge)</a><a href="#indir">İndirilebilir dosyalar</a></div>
+<header>
+<div class="kick">Belediye dosyası · Kasım 2026 · Antalya</div>
+<h1>Toplama maliyeti nasıl düşer: şikâyet verisini kullanmak</h1>
+<p>Antalya Büyükşehir Belediyesi'ne sunulan <b>90 günlük, nakit maliyeti sıfır</b> pilot önerisi. Üç adım, beş ölçülebilir gösterge, tek sayfalık sonuç.</p>
+<p>Bu sayfa belediye dilinde yazıldı: <b>kamyon, konteyner, sefer, bütçe, şikâyet, turist</b>. Yatırımcı rakamları bu sayfada yok — onlar ayrı bir sayfada.</p>
+</header>
+<main>
+
+<div class="lede">
+<b>Tek cümle:</b> Restoran ve otellerin <b>kamuya açık Google Maps yorumlarından</b> hangi sokakta hangi işletmenin ne kadar organik atık ürettiğini çıkarıp, aynı filoyla <b>daha az sefer</b> yapmanız için bir harita veriyoruz. Belediyeden istenen para değil: <b>bir pilot bölge, bir muhatap, 90 gün.</b>
+</div>
+
+<h2>1. Bugünkü durum — tanıdık üç cümle</h2>
+<p>Toplama ve taşıma, atık sistemi maliyetinin <b>yüzde 60–70'ini</b> oluşturur (Dünya Bankası <i>What a Waste 2.0</i>; Boskovic vd. 2016). Bu maliyet büyük ölçüde körlemesine yönetilir: hangi sokakta hangi işletmenin ne kadar attığı, <b>şikâyet gelmeden</b> bilinmez. Antalya bir turizm şehri olduğu için gecikmiş toplama ve koku, doğrudan <b>turist memnuniyeti ve şehir imajı</b> riskidir — yani maliyet sorunu aynı zamanda bir itibar sorunudur.</p>
+
+<div class="grid">
+<div class="box"><b>Kamyon / filo</b><span>Boş ya da yarım dolu seferler bütçeyi yer. Hangi seferin gereksiz olduğu bugün ölçülmüyor.</span></div>
+<div class="box"><b>Konteyner / koku</b><span>Şikâyet telefona düştüğünde müdahale başlıyor. Oysa sinyal, turist yorumunda <b>günler önce</b> vardı.</span></div>
+<div class="box"><b>Bütçe</b><span>Yeni kamyon ve yeni konteyner talebi, önce nereye gerektiğini bilmeden yapılıyor.</span></div>
+<div class="box"><b>Şikâyet</b><span>Şikâyet sayısı düşüyor mu, artıyor mu? Bölge bazında karşılaştırma yok.</span></div>
+</div>
+
+<h2>2. Yöntem — üç adım, yazılım satışı değil</h2>
+<div class="steps">
+<div class="step"><b>Tarama.</b> Restoran ve otellerin <b>kamuya açık Google Maps yorumlarını</b> okuruz. Kişisel veri yok: kullanıcı adı, profil, kimlik saklanmaz — yalnızca herkesin görebildiği metin.</div>
+<div class="step"><b>Haritalama.</b> "Porsiyon çok büyük / yemek artıyor", "koku var", "çöp geç toplandı", "konteyner dolu" gibi ifadeler <b>sokak ve mahalle ölçeğinde</b> işaretlenir. Çıktı: <b>sıcak nokta haritası</b>.</div>
+<div class="step"><b>Öneri.</b> O işletmelere <b>gönüllü</b> talep/porsiyon tahmini önerilir. Organik atık kaynağında azalır; belediye <b>aynı filoyla daha az sefer</b> yapar.</div>
+</div>
+<p style="font-size:14px;color:#41615a">Bu bir <b>bekçi köpeği</b> işlevidir: gürültüyü erken duyar, müdahaleyi küçültür. Yapay zekâ burada "yorum okuyup yorum yazmıyor"; <b>binlerce yorumu sayıp sıralıyor</b> — insan gözünün kaçırdığı trendi gösteriyor.</p>
+
+<h2>3. Belediyeye ne kazandırır — dört satır</h2>
+<table>
+<tr><th>Kazanç</th><th>Nasıl ölçülür</th><th>Kimin işine yarar</th></tr>
+<tr><td>Aynı filoyla daha az sefer</td><td>Bölge başına haftalık sefer sayısı</td><td>Atık yönetimi şube · bütçe</td></tr>
+<tr><td>Daha az şikâyet</td><td>Koku / gecikme şikâyet sayısı (aylık)</td><td>Çağrı merkezi · muhtarlık</td></tr>
+<tr><td>Turist memnuniyeti</td><td>Yorum duygu skoru, bölge bazlı</td><td>Turizm ve tanıtım</td></tr>
+<tr><td>Ölçülebilir sonuç</td><td>5 gösterge (aşağıda)</td><td>Meclis · basın · denetim</td></tr>
+</table>
+
+<h3>Beş gösterge — pilotun başında yazılır, sonunda ölçülür</h3>
+<div class="kpis">
+<div class="kpi"><b>1 · Tartılan ton</b>Pilot bölgede haftalık tartılan organik atık.</div>
+<div class="kpi"><b>2 · Dijital kayıt</b>Kayıt altına alınan sefer / toplam sefer.</div>
+<div class="kpi"><b>3 · Kayıtlı toplayıcı</b>Gönüllü kayda geçen toplayıcı sayısı.</div>
+<div class="kpi"><b>4 · Önlenen metan</b>Ton ve tCO₂e cinsinden tahmin.</div>
+<div class="kpi"><b>5 · Ton başına maliyet</b>Belediyenin kendi rakamlarıyla.</div>
+</div>
+
+<h2>4. Belediyeden istenen — para değil</h2>
+<div class="ask">
+<h3>Dört kalem, hiçbiri nakit değil</h3>
+<ul>
+<li><b>1 pilot bölge</b> — örneğin Muratpaşa'da turistik bir aks</li>
+<li><b>1 muhatap</b> — tek kişi yeterli</li>
+<li><b>90 gün</b> süre</li>
+<li><b>2–3 gün saha eşliği</b> — rota doğrulaması için</li>
+</ul>
+<div class="free">Belediyeye <b>nakit maliyet: 0</b> · yazılım lisansı satılmıyor · yeni bütçe kalemi istenmiyor · ihale talep edilmiyor.</div>
+</div>
+
+<h2>5. 90 günün takvimi</h2>
+<div class="tl">
+<div><b>Hafta 1–2 · Kapsam ve baz çizgi</b><span>Gösterge ve ölçütler yazılır; mevcut sefer ve şikâyet sayısı kayda alınır.</span></div>
+<div><b>Hafta 3–6 · Tarama ve harita</b><span>Yorumlar taranır, şikâyetler sınıflandırılır, sıcak nokta haritası ve 20 işletmelik liste çıkar.</span></div>
+<div><b>Hafta 7–9 · İşletme teması</b><span>Gönüllü davet; porsiyon/talep tahmini önerisi. Belediye adına değil, bilgi notu olarak.</span></div>
+<div><b>Hafta 10–12 · Ölçüm ve rapor</b><span>Bağımsız doğrulama, sonuç raporu ve tek sayfalık kamu özeti — olumsuz sonuç da yayımlanır.</span></div>
+</div>
+
+<h2>6. Sık sorulan sorular</h2>
+<details><summary>Yazılım mı satıyorsunuz?</summary><p>Hayır. Pilot sonunda lisans satın alma zorunluluğu yok. Amaç 90 günde yöntemin işe yarayıp yaramadığını birlikte görmek.</p></details>
+<details><summary>Google yorumlarını kullanmak hukuken sorunlu değil mi?</summary><p>Yalnızca kamuya açık yorum metni işlenir; kullanıcı adı ve profil saklanmaz, kişiler hakkında çıkarım yapılmaz. Veri sorumlusu belediye, biz veri işleyen olarak yazılı taahhüt veririz.</p></details>
+<details><summary>Personel azaltmak mı istiyorsunuz?</summary><p>Hayır. Amaç sefer ve şikâyet sayısını düşürmek; kadro planlamasını sizin yapmanız için veri üretmek. Hiçbir öneri "şu kadar kişi azaltın" demez.</p></details>
+<details><summary>Sonuç kötü çıkarsa?</summary><p>Yazılı olarak söylenir ve yayımlanır. Göstergeler önceden yazıldığı için sonuç sonradan eğilip bükülemez.</p></details>
+<details><summary>Ne kadar veri vermemiz gerekiyor?</summary><p>Asgari: pilot bölgenin haftalık tonajı ve sefer sayısı. Verilmeyen her veri çıktıyı zayıflatır, pilotu durdurmaz.</p></details>
+<details><summary>Sonucu kim doğrulayacak?</summary><p>Siz. Ek olarak bağımsız bir doğrulayıcı (üniversite veya bağımsız denetçi) yöntemi ve sayıları kontrol eder; masrafı biz karşılarız.</p></details>
+<details><summary>Neden bir yazılım firmasından almıyoruz?</summary><p>Alabilirsiniz. Satıcılar genellikle lisans ve kurulum ister; burada önce <b>sonucu</b> göstermeyi, satın alma kararını size bırakmayı öneriyoruz.</p></details>
+<details><summary>90 günden sonra ne olacak?</summary><p>Üç seçenek: kapat (rapor yayımlanır) · ikinci bölgeye genişlet · belediye kendi ekibiyle sürdürür (yöntem devri ücretsiz).</p></details>
+
+<h2 id="indir">7. Belgeler — indir</h2>
+<div class="dl">
+<a href="MUNICIPALITY_ONEPAGER_TR.pdf">Tek sayfa · Türkçe (PDF)</a>
+<a class="alt" href="MUNICIPALITY_ONEPAGER_EN.pdf">One page · English (PDF)</a>
+<a class="alt" href="MUNICIPALITY_ONEPAGER_FA.pdf">یک برگه · فارسی (PDF)</a>
+<a href="MUNICIPALITY_PILOT_TR.pdf">90 günlük plan · TR (PDF)</a>
+<a href="MUNICIPALITY_FAQ_TR.pdf">12 soru – 12 cevap · TR (PDF)</a>
+<a href="MUNICIPALITY_REBUTTAL_TR.pdf">Ret sonrası 60 saniyelik cevap · TR (PDF)</a>
+<a class="alt" href="MUNICIPALITY_ONEPAGER_TR.md">Markdown kaynağı</a>
+</div>
+<p style="font-size:13.6px;color:#41615a">Bu sayfadaki tüm belgeler bağımsız taslaktır. Hiçbir kurumun onayı yoktur; hiçbir e-posta gönderilmemiştir; hiçbir sözleşme imzalanmamıştır.</p>
+
+<div class="warn"><b>Neden burada milyar dolarlık rakam yok?</b> Kasım 2026'da belediye tarafından yapılan değerlendirmede, projenin yatırımcı diliyle (pazar büyüklüğü, kâr marjı, yazılım platformu terimleri) anlatılması reddedilme gerekçesi oldu. Bu sayfa o dilden arındırıldı. Pazar büyüklüğü, kâr marjı ve yatırım senaryoları yalnızca <a href="investors.html">yatırımcı sayfasında</a>; iki belge bilinçli olarak ayrı tutuluyor.</div>
+
+</main>
+<footer>
+Bağımsız öneri · Bir yazılım satışı değildir · Ücret talep edilmez · Hiçbir sözleşme imzalanmamıştır · Hiçbir kurumun onayı yoktur · 60–70% = sistem maliyeti içindeki pay, bütçe değil · Rakamlar pilot hipotezidir, taahhüt değil.<br>
+<a href="index.html">Ana sayfa</a> · <a href="investors.html">Yatırımcı dosyası (ayrı)</a> · <a href="DEPLOY.md">Yayın notu</a>
+</footer>
+</body></html>

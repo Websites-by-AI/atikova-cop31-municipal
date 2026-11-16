@@ -1,0 +1,13 @@
+{
+  "name": "cop31-atikova-static",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "deploy": "wrangler pages deploy . --project-name=cop31-atikova",
+    "dev": "python3 -m http.server 8000 --bind 0.0.0.0"
+  },
+  "devDependencies": {
+    "wrangler": "^3.0.0"
+  },
+  "note": "No credentials in this file. Set CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in your shell or CI secrets."
+}

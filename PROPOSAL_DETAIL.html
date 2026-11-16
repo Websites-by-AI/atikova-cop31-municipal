@@ -1,0 +1,194 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جزییات پیشنهاد — دو بخش: مواد غذایی + هوش مصنوعی / کل صنعت پسماند · COP31</title>
+<style>
+:root{--ink:#122b29;--g:#0e5d50;--g2:#167c68;--mint:#e8f4f0;--line:#d8e7e1;--amber:#a86a12;--red:#a53b2c;--bg:#f6f9f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.95 Tahoma,'Segoe UI',Arial,sans-serif}
+header{background:linear-gradient(115deg,#0b413a,#177c69);color:#fff;padding:27px 6vw 21px}
+h1{margin:0 0 7px;font-size:25px;line-height:1.6}p{margin:4px 0;font-size:13.5px;opacity:.95}
+.toolbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);padding:8px 6vw;display:flex;gap:6px;flex-wrap:wrap;align-items:center;box-shadow:0 1px 5px rgba(0,0,0,.05)}
+button,.btn,a.btn{border:1px solid var(--line);background:#fff;color:var(--g);border-radius:6px;padding:6px 12px;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block}
+button.on{background:var(--g);color:#fff;border-color:var(--g)}.spacer{flex:1}
+main{max-width:1120px;margin:0 auto;padding:20px 5vw 70px}
+h2{color:var(--g);font-size:20px;border-bottom:2px solid var(--line);padding-bottom:7px;margin-top:34px}
+h3{color:var(--g);font-size:16.5px;margin-top:24px}
+.warn{background:#fff1ec;border-right:5px solid var(--red);color:#7d3326;border-radius:9px;padding:12px 16px;margin:15px 0;font-size:13.6px}
+.note{background:#fff8e9;border-right:4px solid #e0b256;border-radius:9px;padding:12px 16px;margin:15px 0;font-size:13.8px;color:#6b4d09}
+.ok{background:var(--mint);border-right:5px solid var(--g);border-radius:9px;padding:12px 16px;margin:15px 0;font-size:13.8px}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13px;margin:13px 0}
+th{background:var(--g);color:#fff;padding:9px;text-align:right}td{border-bottom:1px solid #e7f0ec;padding:8px 9px;vertical-align:top;text-align:right}
+tr:nth-child(even) td{background:#fbfdfc}.wrap{overflow-x:auto}
+a{color:#0d6b5c;direction:ltr;unicode-bidi:isolate;word-break:break-word}
+code{background:#edf4f1;padding:1px 5px;border-radius:4px;font-size:12.3px;direction:ltr;unicode-bidi:isolate}
+ul,ol{padding-right:24px}li{margin:7px 0}.fine{font-size:12.2px;color:#617a72}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:20px;padding:4px 12px;font-size:12px}
+[hidden]{display:none!important}
+footer{background:#fff;border-top:1px solid var(--line);padding:15px 6vw;font-size:12px;color:#517168}
+@media print{.toolbar,.btn{display:none}}
+</style></head><body>
+<header><h1>جزییات پیشنهاد — دو بخش</h1>
+<p>بخش ۱: مواد غذایی و قابلیت استفاده از هوش مصنوعی · بخش ۲: کل صنعت پسماند، اولویت جمع آوری و پسماند پنهان/ثبت نشده</p>
+<p>COP31 آنتالیا · ۱۲ نوامبر ۲۰۲۶ (۲۱ آبان ۱۴۰۵) · پیش نویس مستقل، تأیید نشده از سوی UN/COP31/XPRIZE/هیچ دولتی</p>
+<div class="badges"><span class="badge">جمع آوری = ۶۰–۷۰٪ هزینه ها</span><span class="badge">۲ تریلیون = فرضیه، نه رقم رسمی</span>
+<span class="badge">۲۰–۵۳٪ کاهش ضایعات با AI</span><span class="badge">منبع هر عدد در همان جدول</span><span class="badge">هیچ ایمیلی ارسال نشد</span></div></header>
+<div class="toolbar"><button data-l="fa" class="on" onclick="setL('fa')">فارسی</button><button data-l="en" onclick="setL('en')">English</button>
+<span class="spacer"></span><a class="btn" href="PROPOSAL_DETAIL.md">Markdown</a><a class="btn" href="proposal_numbers.csv">اعداد CSV</a>
+<a class="btn" href="xprize_package.html">بسته XPRIZE</a><a class="btn" href="site/index.html">سایت</a><button onclick="window.print()">چاپ / PDF</button></div>
+<main>
+
+<div class="warn"><b>دو چیز هنوز «درست نشده» و دلیلش:</b><br>
+۱) <b>دیپلوی واقعی روی زیردامنه atikova.com انجام نشد</b> — در این محیط هیچ اتصال Cloudflare وجود ندارد و من از توکنی که سه بار در گفتگو لو رفته استفاده نمی کنم؛ بسته <code>site/</code> کاملاً آماده است و فقط شما با یک توکن تازه در ترمینال خودتان اجرا می کنید (<code>site/DEPLOY.md</code>).<br>
+۲) <b>چرخش/ابطال توکن انجام نشد</b> — فقط شما در داشبورد Cloudflare می توانید انجام دهید؛ لطفاً همین الان انجام شود. اگر منظورتان <b>مدیا آکریدیشن (بدژه خبرنگاری)</b> بوده: ثبت نام رسانه ای کاپ ۳۱ از ۲۳ اکتبر ۲۰۲۶ بسته شده و قابل «درست کردن» از اینجا نیست؛ مسیر واقعی همان خبرنگار معتبری است که دیروز معرفی کرد.<br>
+۳) <b>رقم «۲ تریلیون پسماند پنهان» را به «واقعیت تأیید شده» تبدیل نکردم</b> — چون منبع معتبری برای آن پیدا نشد؛ به عنوان <b>فرضیه قابل آزمون</b> نگه داشتم و در جدول زیر جدا کرده ام.</div>
+
+<div id="fa">
+<h2>۰. چارچوب کلی (هر دو بخش)</h2>
+<p>پیشنهاد ما «بودجه» نیست. یک <b>سازوکار نتیجه محور</b> است، به سبک XPRIZE: پرداخت only در برابر نتایجی کهمستقل اندازه گیری و راستی آزمایی شده اند. منبع پول: عوارض مسئولیت تولیدکننده (EPR)، درآمد اعتبارات متان/کربن، خرید دولتی سبز و تأمین مالی ترکیبی. هدف: کمک به اجرای هدف توافق شده <b>حداقل ۱/۳ تریلیون دلار در سال تا ۲۰۳۵</b> (در کنار ۳۰۰ میلیارد دلار منابع عمومی)، بدون صندوق جدید و بدون باز کردن متن های توافق شده.</p>
+
+<h2>بخش ۱ — مواد غذایی + هوش مصنوعی</h2>
+<h3>۱-۱. چرا غذا نقطه شروع است</h3>
+<div class="wrap"><table><thead><tr><th>عدد</th><th>معنا</th><th>منبع</th></tr></thead><tbody>
+<tr><td>حدود ۱ تریلیون دلار در سال</td><td>زیان اقتصادی اتلاف و ضایعات غذا به روایت UNEP</td><td><a href="https://www.unep.org/en/news-and-stories/press-release/food-waste-focus-world-marks-international-day-zero-waste">UNEP 2026</a></td></tr>
+<tr><td>۸–۱۰٪ انتشار جهانی</td><td>سهم اتلاف غذا از گازهای گلخانه ای؛ تا ۱۴٪ متان جهانی</td><td><a href="https://www.unep.org/en/news-and-stories/press-release/food-waste-focus-world-marks-international-day-zero-waste">UNEP</a></td></tr>
+<tr><td>۱/۳ میلیارد تن (۲۰۲۳)</td><td>حجم اتلاف غذا؛ ۱۹٪ نزد مصرف کننده، ۱۳٪ پس از برداشت، ۶۰٪ در خانه ها</td><td><a href="https://g20re.org/pdf/202503/ECSWG_Waste_and_Circular_Economy_W_CE.pdf">G20 / W&amp;CE 2025</a></td></tr>
+<tr><td>بیش از ۱ میلیارد وعده در روز</td><td>غذای خورده نشده؛ هر ۱ دلار سرمایه گذاری در پیشگیری، ۸ دلار به شهر و ۸۴ دلار به خانوار صرفه جویی می کند</td><td><a href="https://www.digitalinformationworld.com/2026/09/clean-your-plate-to-reduce-food-loss-and-waste-un.html">UNEP، سپتامبر ۲۰۲۶</a></td></tr>
+<tr><td>نصف کردن تا ۲۰۳۰ / تا ۷٪ کاهش متان</td><td>هدف Food Waste Breakthrough (راه افتاده در COP30، با برزیل، ژاپن و بریتانیا)</td><td><a href="https://www.unep.org/en/news-and-stories/speech/reducing-food-waste-multi-purpose-solution-climate-and-economic-health">UNEP</a></td></tr>
+<tr><td>کمتر از ۳۰٪ برنامه های ملی</td><td>فقطتعداد کمی کشورها کاهش ضایعات غذا را صراحتاً در NDC آورده اند</td><td><a href="https://www.esgnews.earth/latest-news/global-food-waste-fuels-10-of-emissions/22295.html">UNEP Food Waste Index</a></td></tr>
+</tbody></table></div>
+
+<h3>۱-۲. هوش مصنوعی دقیقاً کجا اثر دارد (قابلیت استفاده، نه شعار)</h3>
+<div class="wrap"><table><thead><tr><th>کاربرد</th><th>شواهد اندازه گیری شده</th><th>منبع</th></tr></thead><tbody>
+<tr><td>بینایی ماشین + ترازوی متصل در آشپزخانه صنعتی («آنچه دیده شود، مدیریت می شود»)</td><td>کاهش <b>۲۰–۵۳٪</b> ضایعات در رستوران/تولید؛ Winnow به طور متوسط ۵۳٪، KITRO حدود ۳۰٪</td><td><a href="https://refed.org/uploads/2026-refed-ai-report-final.pdf">ReFED 2026 AI Report</a></td></tr>
+<tr><td>مطالعه شبه تجربی (۹۰۰ آشپزخانه)</td><td>۲۹٪ کاهش پس از ۳ ماه؛ ارتقا به بینایی ماشین ۳۰٪ کاهش اضافی در ۱۲ ماه، بدون افت فروش</td><td><a href="https://yunu.me/files/SSRN_Empirical_Winnow.pdf">مطالعه علمی Winnow</a></td></tr>
+<tr><td>پیش بینی تقاضا / قیمت گذاری پویا</td><td>جلوگیری از حدود ۲۰۰ میلیون پوند ضایعات در ۲۶ کشور؛ ۱۲۰ میلیون پوند در ۴۰۰۰ محل و ۴۵ کشور</td><td><a href="https://refed.org/uploads/2026-refed-ai-report-final.pdf">ReFED 2026</a></td></tr>
+<tr><td>پروژه تحت حمایت UNEP</td><td>در ۱۳ هتل، اندازه گیری با AI و اصلاح خرید/آماده سازی، ضایعات صبحانه پس از مصرف را <b>۶۲٪ در ۴ ماه</b> کم کرد</td><td><a href="https://www.digitalinformationworld.com/2026/09/clean-your-plate-to-reduce-food-loss-and-waste-un.html">UNEP 2026</a></td></tr>
+<tr><td>همسان سازی مازاد غذا با بانک غذا/خیریه</td><td>پلتفرم های الگوریتمی، نمونهFood Cowboy بیش از ۱۰ میلیون پوند توزیع مجدد</td><td><a href="https://www.analyticsvidhya.com/blog/2023/01/food-waste-management-ai-driven-food-waste-technologies/">Analytics Vidhya</a></td></tr>
+<tr><td>پایش زنجیره سرد و پس از برداشت</td><td>حسگر/پیش بینی فساد؛ اولویت کشورهای کم درآمد که ۱۳٪ محصول پیش از خرده فروشی از بین می رود</td><td><a href="https://www.digitalinformationworld.com/2026/09/clean-your-plate-to-reduce-food-loss-and-waste-un.html">UNEP</a></td></tr>
+</tbody></table></div>
+<div class="note"><b>محدودیت صادقانه:</b> قوی ترین شواهد مربوط به <b>آشپزخانه های تجاری، خرده فروشی مواد تازه و تولید صنعتی</b> است؛ ۶۰٪ ضایعات در <b>خانه ها</b> رخ می دهد که شواهد AI در آن ضعیف تر است. ضعف داده و نبود استاندارد توصیف کالا، بزرگ ترین مانع فنی است (<a href="https://refed.org/uploads/2026-refed-ai-report-final.pdf">ReFED</a>). پس AI را نباید «راه حل کل ضایعات» معرفی کرد.</div>
+
+<h3>۱-۳. پنج بسته کاری پیشنهادی (Work Packages)</h3>
+<ol>
+<li><b>لایه اندازه گیری و MRV:</b> ترازو/بینایی ماشین در آشپزخانه های بزرگ، ثبت تناژ و دلیل دورریز، خروجی استاندارد و قابل حسابرسی. <i>چرا اول؟ چون بدون اندازه گیری، پرداخت نتیجه محور ممکن نیست.</i></li>
+<li><b>پیشگیری:</b> پیش بینی تقاضا، سفارش خودکار، قیمت گذاری پویا برای کالاهای نزدیک انقضا؛ KPI = درصد کاهش تناژ دورریز به ازای هر وعده.</li>
+<li><b>توزیع مجدد:</b> همسان سازی مازاد خوراکی ایمن با بانک غذا، با اولویت ایمنی غذا و ردیابی زنجیره تحویل.</li>
+<li><b>پس از برداشت:</b> پایش زنجیره سرد، حسگر رطوبت/دما، هشدار فساد؛ KPI = کاهش ۱۳٪ تلفات پیش از خرده فروشی در مناطق پایلوت.</li>
+<li><b>اتصال به تأمین مالی:</b> تبدیل تناژ راستی آزمایی شده و متان اجتناب شده به <b>پرداخت مرحله ای</b> (الگوی XPRIZE)، و درج شاخص کاهش ضایعات غذا در NDCها و گزارش هدف ۱/۳ تریلیون دلار.</li>
+</ol>
+<p><b>شرط های حاکمیتی:</b> بدون داده شخصی، بدون پایش خانوارها، تجمیع ناشناس، تأیید شخص ثالث، استاندارد باز داده، و احترام کامل به مقررات ایمنی غذا و KVKK/GDPR. خروجی بخش ۱: یک پایلوت ۱۲ ماهه در شهرهای #OneBillionChallenge با سه شاخص قابل حسابرسی (تناژ، متان، هزینه به ازای تن).</p>
+
+<h2>بخش ۲ — کل صنعت پسماند: نصف ماجرا جمع آوری است</h2>
+<h3>۲-۱. «نصف» درست است، بلکه محافظه کارانه</h3>
+<div class="wrap"><table><thead><tr><th>یافته</th><th>عدد</th><th>منبع</th></tr></thead><tbody>
+<tr><td>سهم جمع آوری از کل هزینه های مدیریت پسماند</td><td><b>معمولاً ۶۰–۷۰٪</b>؛ در شهرهای در حال توسعه ۵۰–۸۰٪ و گاه ۸۰–۹۰٪ بودجه شهرداری</td><td><a href="https://documents1.worldbank.org/curated/en/352371563196189492/pdf/Solid-and-industrial-hazardous-waste-management-assessment-options-and-actions-areas.pdf">World Bank</a> · <a href="https://documents1.worldbank.org/curated/en/694561468770664233/pdf/multi-page.pdf">World Bank</a></td></tr>
+<tr><td>نمونه های ملی</td><td>مالزی ~۷۰٪، احمدآباد هند ۸۶٪ جمع آوری + ۱۳٪ حمل + ۱٪ دفع</td><td><a href="https://documents1.worldbank.org/curated/en/694561468770664233/pdf/multi-page.pdf">World Bank</a></td></tr>
+<tr><td>سهم پسماند از بودجه شهرداری در کشورهای در حال توسعه</td><td>۲۰–۵۰٪ کل هزینه های جاری شهرداری، با پوشش خدمت فقط ۵۰–۷۰٪ شهروندان</td><td><a href="https://documents1.worldbank.org/curated/en/325321468739287095/pdf/Private-sector-participation-in-municipal-solid-waste-services-in-developing-countries.pdf">World Bank</a></td></tr>
+<tr><td>حجم و رشد</td><td>۲/۰۱ میلیارد تن (۲۰۱۶) ← ۲/۵۹ (۲۰۳۰) ← <b>۳/۴۰ میلیارد تن (۲۰۵۰)</b>؛ دست کم ۳۳٪ بد مدیریت می شود</td><td><a href="https://documents1.worldbank.org/curated/en/697271544470229584/pdf/What-a-Waste-2-0-A-Global-Snapshot-of-Solid-Waste-Management-to-2050.pdf">What a Waste 2.0</a></td></tr>
+<tr><td>هزینه مستقیم در برابر هزینه پنهان</td><td>مدیریت پسماند شهری ۲۰۲۰ ≈ <b>۲۵۲ میلیارد دلار</b> + اثرات خارجی سلامت/اقلیم/اکوسیستم ≈ <b>۳۶۱ میلیارد دلار</b> = ≈۶۱۳ میلیارد دلار در سال</td><td><a href="https://g20re.org/pdf/202503/ECSWG_Waste_and_Circular_Economy_W_CE.pdf">G20 W&amp;CE 2025</a></td></tr>
+</tbody></table></div>
+<p><b>نتیجه طراحی:</b> چون بیش از نیمی از پول در «جمع آوری» خرج می شود، اولین و ارزان ترین محل اصلاح، لایه جمع آوری است — نه کارخانه های پرهزینه پردازش. بهینه سازی مسیر، پرکردن ظرفیت کامیون، زمان بندی پویا، ایستگاه انتقال و جلوگیری از نشت پیش از توزین. <i>من «پیکاپ و استخر» را به معنی «جمع آوری + استحصال/سورتینگ و بازیافت (collection &amp; recovery)» خواندم؛ اگر «استخر» منظور دیگری (مثلاً ذخیره سازی/لجن) است بگویید تا اصلاح کنم.</i></p>
+
+<h3>۲-۲. پسماند پنهان، ثبت نشده و «پدیده نشده» — یعنی چه؟</h3>
+<p>بخش بزرگی از اقتصاد پسماند هرگز وارد آمار رسمی نمی شود، چون <b>توزین، مانیفست و زنجیره تحویل ندارد</b>. هفت لایه پنهان:</p>
+<ol>
+<li><b>جمع آوری نشده / دفع نامناسب:</b> دست کم ۳۳٪ پسماند جهانی؛ رها سازی و سوزاندن روباز.</li>
+<li><b>بخش غیررسمی:</b> ۱۵–۲۰ میلیون نفر در جهان؛ حدود <b>۵۸٪</b> پلاستیک پس از مصرف جمع آوری شده برای بازیافت را آن ها جمع می کنند (در برخی کشورها &gt;۸۰٪)؛ یک مدل سازی اولیه <b>≈۱۰۸ میلیون تن در سال</b> (≈۴۰٪ مواد گزارش شده بازیافت جهانی) را به آن ها نسبت می دهد.</li>
+<li><b>جریان های بیرون از آمار MSW:</b> پسماند صنعتی، کشاورزی، ساختمانی، الکترونیکی، لجن فاضلاب؛ تنها ۲۲/۳٪ از ۶۲ میلیون تن پسماند الکترونیکی ۲۰۲۲ رسماًجمع آوری/بازیافت شد.</li>
+<li><b>تلفات پیش از برداشت:</b> ۱۳٪ محصول هرگز به زنجیره اندازه گیری شده وارد نمی شود.</li>
+<li><b>متان فراری و چشمه های فوق نشت کننده:</b> بدون پایش مستمر ثبت نمی شوند.</li>
+<li><b>کم برآوردی هزینه:</b> بسیاری کشورهای در حال توسعه هزینه واقعی را «کمتر از ۵۰٪ مقدار واقعی» برآورد می کنند.</li>
+<li><b>نبود مانیفست دیجیتال:</b> وقتی دفع غیررسمی است، اصلاً در هزینه های رسمی حساب نمی شود.</li>
+</ol>
+<div class="wrap"><table><thead><tr><th>لایه پنهان</th><th>شاهد منتشر شده</th><th>منبع</th></tr></thead><tbody>
+<tr><td>۱۵–۲۰ میلیون کارگر غیررسمی / ۵۸٪</td><td>پسماندکاران ستون فقرات زنجیره بازیافت اند؛ ۷۰۰٬۰۰۰ شغل جدید و ۱/۳ تریلیون دلار صرفه جویی عمومی/خصوصی تا ۲۰۴۰ با رسمی سازی</td><td><a href="https://g20re.org/pdf/202503/ECSWG_Waste_and_Circular_Economy_W_CE.pdf">G20 W&amp;CE 2025</a></td></tr>
+<tr><td>≈۲۰ میلیون نفر / ۵۹٪ پلاستیک</td><td>UNDP: ۲ میلیارد تن پسماند شهری در سال، دست کم یک سوم بد مدیریت می شود</td><td><a href="https://www.undp.org/blog/unsung-heroes-four-things-policymakers-can-do-empower-informal-waste-workers">UNDP</a></td></tr>
+<tr><td>≈۱۰۸ میلیون تن/سال، ≈۴۰٪</td><td>مدل سازی IRS: پسماندجمع آوری شده توسط بخش غیررسمی در گروه های درآمدی مختلف</td><td><a href="https://www.researchgate.net/publication/386136912_Informal_recycling_Sector_IRS_-_Waste_Picker_Visibility_For_Just_Transition">IRS / Velis et al.</a></td></tr>
+<tr><td>پسماند الکترونیکی</td><td>۶۲ میلیون تن (۲۰۲۲)، فقط ۲۲/۳٪ رسماًجمع آوری و بازیافت؛ ۸۲ میلیون تن تا ۲۰۳۰</td><td><a href="https://www.ricarecycling.com/blog/global-e-waste-recycling-informal-sectors-role">مجمع آمار جهانی e-waste</a></td></tr>
+</tbody></table></div>
+
+<h3>۲-۳. «حدود ۲ تریلیون دلار» — راستی آزمایی صادقانه</h3>
+<div class="warn"><b>هیچ منبع معتبری عدد «۲ تریلیون دلار پسماند پنهان جهانی» را منتشر نکرده است.</b> رقم ۲ تریلیونی که در جستجو پیدا شد مربوط به <b>اقتصاد چرخشی هند تا ۲۰۵۰</b> است (پیش بینی ملی، نه رقم جهانی و نه پسماند پنهان). ارقام جهانی منتشر شده از این قرارند و <b>قابل جمع زدن با هم نیستند چون همپوشانی دارند</b>:</div>
+<div class="wrap"><table><thead><tr><th>رقم منتشر شده</th><th>چیست</th><th>منبع</th></tr></thead><tbody>
+<tr><td>۱/۳–۱/۶ تریلیون دلار در سال</td><td>اندازه <b>بازار رسمی</b> مدیریت پسماند (برآوردهای تجاری ۲۰۲۶)</td><td><a href="https://www.factmr.com/report/waste-management-market">FactMR</a> · <a href="https://www.futuremarketinsights.com/reports/waste-management-market">FMI</a></td></tr>
+<tr><td>≈۱ تریلیون دلار در سال</td><td>زیان اتلاف غذا (UNEP) — <b>زیان</b> است، نه درآمد صنعت</td><td><a href="https://www.unep.org/en/news-and-stories/press-release/food-waste-focus-world-marks-international-day-zero-waste">UNEP</a></td></tr>
+<tr><td>۲۵۲ + ۳۶۱ میلیارد دلار</td><td>هزینه مستقیم + اثرات خارجی مدیریت پسماند شهری</td><td><a href="https://g20re.org/pdf/202503/ECSWG_Waste_and_Circular_Economy_W_CE.pdf">G20</a></td></tr>
+<tr><td>۱۰۸/۵ میلیارد دلار در سال</td><td>سود خالص بالقوه اقدامات پسماند صفر/چرخشی</td><td><a href="https://valorinternational.globo.com/environment/news/2026/11/04/cop31-bets-on-zero-waste-and-the-circular-economy.ghtml">UNEP/ISWA</a></td></tr>
+<tr><td>۱/۳ تریلیون دلار تا ۲۰۴۰ / ۳/۳ تریلیون تا ۲۰۴۰</td><td>صرفه جویی تجمعی / پرهیز از اثرات خارجی تجمعی (<b>تجمعی</b>، نه سالانه)</td><td><a href="https://g20re.org/pdf/202503/ECSWG_Waste_and_Circular_Economy_W_CE.pdf">G20</a></td></tr>
+<tr><td>۲ تریلیون دلار تا ۲۰۵۰</td><td>اقتصاد چرخشی <b>هند</b> (پیش بینی ملی MoEFCC) — ربطی به کل جهان ندارد</td><td><a href="https://opshuddhi.org/informal-waste-workers-circular-economy-india/">گزارش هند</a></td></tr>
+</tbody></table></div>
+<div class="ok"><b>فرمول قابل دفاع برای نوشتن شما:</b> «اگر لایه های ثبت نشده — جمع آوری غیررسمی، پسماندجمع آوری نشده، تلفات پیش از برداشت و اثرات خارجی — نیز دیده شوند، <b>مجموع ارزش قابل آدرس دهی</b> در <b>مرتبه حدود ۲ تریلیون دلار در سال</b> قرار می گیرد؛ این یک <b>برآورد تحلیلی اولیه و قابل آزمون</b> است، نه رقم رسمی، نه بودجه و نه پول قابل انتقال.» هیچ گاه این ارقام را با هم جمع نزنید و نتیجه را «اثبات شده» اعلام نکنید؛ اولین کاری که باید کرد، ساختن یک <b>پایه اندازه گیری</b> است (همان لایه «انسجام» زیر).</div>
+
+<h3>۲-۴. لایه «انسجام» (همان چیزی که پیشنهاد ما اضافه می کند)</h3>
+<ol>
+<li><b>مانیفست دیجیتال پسماند:</b> توزین در مبدأ، شناسه بار، زنجیره تحویل تا مقصد نهایی؛ خروجی قابل حسابرسی. پسماند «پدیده نشده» را تبدیل به داده می کند.</li>
+<li><b>ادغام منصفانه بخش غیررسمی:</b> تعاونی ها، شناسه داوطلبانه (با رضایت)، پرداخت مستند به ازای تناژ تحویلی، تجهیزات ایمنی و بیمه — بدون حذف معیشت ۱۵–۲۰ میلیون نفر.</li>
+<li><b>جمع آوری هوشمند:</b> بهینه سازی مسیر، حسگر سطح پرشدن، زمان بندی پویا، ایستگاه انتقال؛ چون ۶۰–۷۰٪ هزینه اینجاست، بیشترین صرفه جویی اینجاست.</li>
+<li><b>استحصال و سورتینگ:</b> جداسازی مبدأ، بینایی ماشین در خط سورت، بیوچار/بیومتان/هوازدگی (همان مسیرهای برندگان XPRIZE)، گذرنامه مواد.</li>
+<li><b>ثبت EPR و اعتبارات:</b> اتصال مانیفست به عوارض تولیدکننده و اعتبارات متان/کربن؛ پرداخت مرحله ای فقط در برابر تناژ و متان راستی آزمایی شده.</li>
+<li><b>گزارش دهی به هدف مالی:</b> جریان های تأیید شده در گزارش هدف حداقل ۱/۳ تریلیون دلار در سال تا ۲۰۳۵ منعکس شوند (پیشنهاد یک جمله در تصمیم پوششی کاپ ۳۱).</li>
+</ol>
+<p><b>خروجی بخش ۲:</b> یک «شاخص پوشش وثبت و ظهور داده» در پایلوت شهری: درصد پسماند توزین شده، درصد تحویل دارای مانیفست، سهم جمع آوری غیررسمی ثبت شده، تناژ متان اجتناب شده و هزینه به ازای تن. بدون این شاخص، عدد ۲ تریلیون قابل اثبات نیست.</p>
+
+<h2>۳. پیوند دو بخش به هم</h2>
+<p>غذا، <b>سریع ترین و قابل اندازه گیری ترین</b> زیرمجموعه است (شواهد AI، متان، هدف نصف کردن تا ۲۰۳۰). کل صنعت، <b>بزرگ ترین و کم ثبت شده ترین</b> است (جمع آوری ۶۰–۷۰٪ هزینه، پسماند پنهان). هر دو به یک لایه نیاز دارند: <b>اندازه گیری → راستی آزمایی → پرداخت نتیجه محور</b>. به همین دلیل پیشنهاد در هر دو بخش یکی است: <i>ابتدا داده، سپس پول.</i></p>
+
+<h2>۴. آنچه نباید گفته شود</h2>
+<ul>
+<li>«بودجه ۱ یا ۲ تریلیون دلاری»، «سازمان ملل ۸ تریلیون می خواهد»، «می توانیم ۲ تریلیون بیاوریم».</li>
+<li>«۲ تریلیون پسماند پنهان رقم تأیید شده است» — فرضیه است.</li>
+<li>«AI کل ضایعات غذا را حل می کند» — شواهد در بخش تجاری قوی و در خانوارها ضعیف است.</li>
+<li>«XPRIZE / UN / دولت خاصی تأیید کرده» — هیچ تأییدی وجود ندارد.</li>
+<li>انتشار نام داوطلب، مأمور امنیتی یا خبرنگار بدون رضایت؛ انتشار فهرست نشانی مسئولان روی سایت عمومی.</li>
+</ul>
+</div>
+
+<div id="en" hidden dir="ltr" style="text-align:left;font-family:'Segoe UI',Tahoma,Arial,sans-serif">
+<h2>0. Common frame</h2>
+<p>Not a budget. A <b>results-based mechanism</b> modelled on XPRIZE: pay only against independently verified outcomes, funded by EPR fees, methane/carbon credit revenues, green public procurement and blended finance, contributing to the agreed goal of at least US$1.3tn/yr by 2035 (alongside the US$300bn/yr public goal). No new fund, no new obligations.</p>
+<h2>Part 1 — Food + AI</h2>
+<p><b>Why start here:</b> food loss and waste costs the global economy about US$1tn/yr (UNEP), generates 8–10% of global GHG emissions and up to 14% of global methane, 1.3bn tonnes in 2023, over one billion uneaten meals a day; every US$1 invested in prevention saves cities US$8 and households US$84; the Food Waste Breakthrough targets halving waste by 2030 and up to 7% methane reduction; fewer than 30% of NDCs mention food waste.</p>
+<p><b>Where AI is actually usable (measured evidence):</b> computer vision + connected scales in commercial kitchens cut waste 20–53% (ReFED 2026); a quasi-experimental study of ~900 kitchens found 29% less waste after three months and a further 30% reduction twelve months after a vision upgrade, with no sales loss; AI demand forecasting reportedly prevented ~200 million pounds of loss across 26 countries; a UNEP-supported project in 13 hotels cut post-consumer breakfast waste 62% in four months; surplus-matching platforms redistribute edible surplus to food banks.</p>
+<p><b>Honest limit:</b> evidence is strongest in foodservice, fresh retail and manufacturing; 60% of waste happens in households, where evidence is weaker. Dirty, unnormalised product data is the main technical blocker. Do not present AI as a total solution.</p>
+<p><b>Five work packages:</b> (1) measurement/MRV layer; (2) forecasting, automated ordering, dynamic pricing; (3) safe surplus redistribution; (4) cold-chain and post-harvest sensing; (5) convert verified tonnage and avoided methane into milestone payments and NDC indicators. Governance: no personal data, no household surveillance, anonymous aggregation, third-party verification, open data standard, food-safety and KVKK/GDPR compliance.</p>
+<h2>Part 2 — The whole waste industry: collection is half (actually more)</h2>
+<p><b>Collection typically accounts for 60–70% of total solid-waste-management costs</b> (World Bank), 50–80% and sometimes 80–90% of municipal waste budgets in developing-country cities (Malaysia ~70%, Ahmedabad 86% collection + 13% transport + 1% disposal). Solid waste services consume 20–50% of municipal operating budgets in developing countries while reaching only 50–70% of inhabitants. Global municipal waste grows from 2.01bn tonnes (2016) to 3.40bn (2050), with at least 33% mismanaged. Direct management cost in 2020 was ~US$252bn plus ~US$361bn of health/climate/ecosystem externalities.</p>
+<p><b>Design consequence:</b> because most money is spent on collection, the cheapest first gains are route optimisation, fill-level sensors, dynamic scheduling, transfer stations and pre-weighing leakage prevention — not expensive treatment plants. (I read "پیکاپ و استخر" as collection + recovery/sorting; tell me if another meaning was intended.)</p>
+<p><b>Hidden / unmanifested / unrecorded waste, seven layers:</b> (1) uncollected and mismanaged waste (≥33%); (2) the informal sector — 15–20 million workers collecting ~58% of post-consumer plastic for recycling, >80% in some countries, with one model estimating ~108Mt/yr or ~40% of reported recyclables; (3) industrial, agricultural, construction, e-waste and sludge flows outside MSW statistics (only 22.3% of 62Mt of 2022 e-waste was formally collected); (4) 13% post-harvest loss before retail; (5) fugitive landfill methane and super-emitters; (6) systematic cost under-estimation (below 50% of actual cost in many developing countries); (7) no digital manifest or chain of custody at all.</p>
+<p><b>The "around US$2 trillion" claim — verified honestly:</b> no authoritative source publishes a global "US$2tn hidden waste" figure. The US$2tn found in research is <b>India's projected circular economy by 2050</b> — national, not global. Published global figures overlap and must NOT be added together: formal market US$1.3–1.6tn/yr; food loss and waste ~US$1tn/yr of <i>loss</i>; direct + external costs ~US$613bn/yr; potential net circular gain US$108.5bn/yr; cumulative savings US$1.3tn until 2040 and avoided externalities US$3.3tn until 2040. Defensible wording: "once unrecorded collection, uncollected waste and externalities are included, the total <i>addressable envelope</i> is of the order of US$2tn a year — an analytical hypothesis to be tested, not an official figure, not a budget, not transferable money." The first deliverable is therefore a measurement baseline, not a funding claim.</p>
+<p><b>The "coherence" layer we propose:</b> digital waste manifest and weigh-at-source; fair integration of informal workers via cooperatives, voluntary ID with consent and documented per-tonne payment; smart collection; sorting/recovery with material passports; EPR and methane/carbon credit registry; milestone payments only against verified tonnage and methane; reporting into the US$1.3tn/yr goal. Pilot KPIs: % weighed, % with manifest, % informal collection registered, tonnes methane avoided, cost per tonne.</p>
+<h2>3. How the two parts connect</h2>
+<p>Food is the fastest, most measurable subset (AI evidence, methane, 2030 target). The whole industry is the largest and least recorded (collection 60–70% of cost, hidden waste). Both need the same sequence: <b>measurement → verification → results-based payment</b>. Data first, money second.</p>
+<h2>4. What not to say</h2>
+<ul><li>"A $1tn or $2tn budget"; "the UN needs $8tn"; "we can bring $2tn".</li>
+<li>"The $2tn hidden-waste figure is verified" — it is a hypothesis.</li><li>"AI solves all food waste" — household evidence is weak.</li>
+<li>"XPRIZE / UN / a government has endorsed this" — none has.</li>
+<li>Publishing names without consent or bulk official contact lists on a public site.</li></ul>
+</div>
+
+<h2>منابع / Sources</h2>
+<ol class="fine">
+<li><a href="https://www.unep.org/en/news-and-stories/press-release/food-waste-focus-world-marks-international-day-zero-waste">UNEP — 1tn/yr cost, 8–10% emissions, 1.3bn tonnes, 1bn meals</a></li>
+<li><a href="https://www.digitalinformationworld.com/2026/09/clean-your-plate-to-reduce-food-loss-and-waste-un.html">UNEP Sept 2026 — AI in 13 hotels, 62% in 4 months; $8/$84 savings</a></li>
+<li><a href="https://refed.org/uploads/2026-refed-ai-report-final.pdf">ReFED 2026 AI Report — 20–53%, 200m lbs, 120m lbs, data caveats</a></li>
+<li><a href="https://yunu.me/files/SSRN_Empirical_Winnow.pdf">Quasi-experimental study — 29% + 30% reductions, ~900 kitchens</a></li>
+<li><a href="https://www.unep.org/en/news-and-stories/speech/reducing-food-waste-multi-purpose-solution-climate-and-economic-health">UNEP — Food Waste Breakthrough, halve by 2030, up to 7% methane</a></li>
+<li><a href="https://g20re.org/pdf/202503/ECSWG_Waste_and_Circular_Economy_W_CE.pdf">G20 W&amp;CE 2025 — 252bn + 361bn, 15–20m workers, 58%, 1.3tn/3.3tn to 2040</a></li>
+<li><a href="https://www.undp.org/blog/unsung-heroes-four-things-policymakers-can-do-empower-informal-waste-workers">UNDP — up to 20m workers, 59%, 2bn tonnes, 1/3 mismanaged</a></li>
+<li><a href="https://www.researchgate.net/publication/386136912_Informal_recycling_Sector_IRS_-_Waste_Picker_Visibility_For_Just_Transition">Informal Recycling Sector / Velis et al. — ~108Mt/yr, ~40%</a></li>
+<li><a href="https://www.ricarecycling.com/blog/global-e-waste-recycling-informal-sectors-role">E-waste — 62Mt 2022, 22.3% formal, 82Mt by 2030</a></li>
+<li><a href="https://documents1.worldbank.org/curated/en/697271544470229584/pdf/What-a-Waste-2-0-A-Global-Snapshot-of-Solid-Waste-Management-to-2050.pdf">World Bank What a Waste 2.0 — 2.01bn → 3.40bn t, ≥33% mismanaged</a></li>
+<li><a href="https://documents1.worldbank.org/curated/en/352371563196189492/pdf/Solid-and-industrial-hazardous-waste-management-assessment-options-and-actions-areas.pdf">World Bank — collection typically 60–70% of costs</a></li>
+<li><a href="https://documents1.worldbank.org/curated/en/694561468770664233/pdf/multi-page.pdf">World Bank — 50–80% / 80–90% of budgets; Malaysia 70%, Ahmedabad 86%</a></li>
+<li><a href="https://documents1.worldbank.org/curated/en/325321468739287095/pdf/Private-sector-participation-in-municipal-solid-waste-services-in-developing-countries.pdf">World Bank — 20–50% of municipal budgets, 50–70% service coverage</a></li>
+<li><a href="https://www.factmr.com/report/waste-management-market">FactMR / FMI — 2026 market 1.56–1.6tn</a> · <a href="https://www.futuremarketinsights.com/reports/waste-management-market">FMI</a></li>
+<li><a href="https://valorinternational.globo.com/environment/news/2026/11/04/cop31-bets-on-zero-waste-and-the-circular-economy.ghtml">UNEP/ISWA — 108.5bn net annual gain</a> · <a href="https://unfccc.int/news/cop31-must-supercharge-solutions-un-climate-chief-on-opening-day-of-cop31">UNFCCC — 300bn / 1.3tn goals</a></li>
+<li><a href="https://opshuddhi.org/informal-waste-workers-circular-economy-india/">India $2tn circular economy by 2050 (national projection)</a> · <a href="https://www.xprize.org/news/xprize-makes-history-awards-100m-prize-for-groundbreaking-carbon-removal-solutions">XPRIZE 2025 winners</a></li>
+</ol>
+<p style="margin-top:18px"><a href="PAVILION_PROPOSAL_ALL.html"><b>پیشنهاد پاویون کشورها (۶ زبان + PDF) ←</b></a></p><p style="margin-top:16px"><a href="PODCAST_VIDEO_EN.html"><b>English podcast + 90-second intro video (with your introduction) ←</b></a></p><p style="margin-top:16px"><a href="COP31_Pavilion_Presentation.pptx"><b>پاورپوینت ارائه در کاپ (۱۴ اسلاید) ←</b></a> · <a href="PODCAST_EN.mp3">پادکست MP3</a></p><p style="margin-top:16px"><a href="VIDEO_INTRO_EN.mp4"><b>ویدیو MP4 به روز شده + زیرنویس ←</b></a> · <a href="VIDEO_SKILLS_30.md">۳۰ مهارت</a> · <a href="VIDEO_CRITIQUE.md">نقد</a></p><p style="margin-top:16px"><a href="FILE_MAP.html"><b>نقشه دقیق فایل ها (ویدیو/پادکست/پاورپوینت) ←</b></a> · <a href="NEW_EVIDENCE_FACTCHECK.md">اطلاعات علمی تازه</a></p></main>
+<footer>پیش نویس مستقل · ۱۲ نوامبر ۲۰۲۶ · هیچ ایمیلی ارسال نشد، هیچ پیشنهادی ثبت نشد، هیچ توکنی استفاده نشد · <a href="site/index.html">سایت</a> · <a href="xprize_package.html">بسته XPRIZE</a></footer>
+<script>
+function setL(l){document.getElementById('fa').hidden=l!=='fa';document.getElementById('en').hidden=l!=='en';
+document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+document.documentElement.lang=l;document.documentElement.dir=(l==='fa')?'rtl':'ltr';
+try{localStorage.setItem('prop_lang',l)}catch(e){}}
+window.addEventListener('DOMContentLoaded',()=>{const l=localStorage.getItem('prop_lang')||'fa';setL(l==='en'?'en':'fa')});
+</script></body></html>

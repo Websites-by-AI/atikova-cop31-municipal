@@ -1,0 +1,21 @@
+Konu: COP31 karar metni — XPRIZE tarzı sonuç temelli atıktan değer önerisi (bağımsız taslak)
+
+Sayın [Name] / [Focal Point],
+
+20 Kasım 2026'da kabul edilecek COP31 karar metninden önce [COUNTRY] delegasyonunun değerlendirebileceği kısa bir taslağı bilginize sunuyorum. Hiçbir hükümet, BM, XPRIZE veya şirket adına yazmıyorum; metin herhangi bir kurum tarafından onaylanmış değildir.
+
+2021'de başlatılan ve Musk Vakfı'nca finanse edilen 100 milyon ABD dolarlık XPRIZE Karbon Giderme yarışmasının 2025 sonucu yararlı bir emsaldir: dört ana kazanandan ikisi atıktan değer üreten işletmelerdir — NetZero (15 milyon $, Brezilya'da tarım artıklarından biyokömür) ve Vaulted Deep (8 milyon $, kullanılamayan organik atığın kalıcı yer altı depolaması). Büyük ödülü 50 milyon $ ile Mati Carbon aldı. Yarışma yalnızca doğrulanmış sonuçlara karşı ödeme yaptı: 1.000 net tonun üzerinde CO2 gösterimi, sıkı izleme-doğrulama, ton başına 100 $ altında maliyet yolu ve gigaton ölçeğe inandırıcı rota.
+
+Taslağımız bu sonuç temelli tasarımı atık sektörüne uyguluyor. Bir trilyon dolarlık BÜTÇE talep etmiyor. "Bir trilyon", UNEP'in gıda kaybı ve israfının dünya ekonomisine yıllık yaklaşık 1 trilyon dolar maliyeti ile 2026 ticari tahminlerine göre yıllık 1,3-1,6 trilyon dolarlık atık yönetimi pazarına işaret eder; ikisi de ekonomik değerdir, harcanabilir para değildir. Öneri, yalnızca bağımsızca doğrulanmış atık metanı ve döngüsellik sonuçlarına karşı kilometre taşı ödemeleri yapılması; bunların genişletilmiş üretici sorumluluğu bedelleri, metan ve karbon kredisi gelirleri, yeşil kamu alımları ve karma finansmanla finanse edilmesi ve sonuçların 2035 için yıllık en az 1,3 trilyon dolar (ve 300 milyar dolar kamu finansmanı) hedefine yönelik raporlamaya yansıtılmasıdır. UNEP-ISWA döngüsel önlemlerden yıllık 108,5 milyar dolar potansiyel net kazanç öngörmektedir.
+
+Talep: karar metninde sonuç temelli atıktan değer finansmanını bir uygulama yolu olarak tanıyan bir cümle ve #OneBillionChallenge kapsamındaki şehir ve işletmelerle ölçülebilir bir pilot. Yeni fon, yeni yükümlülük veya üzerinde anlaşılmış metnin yeniden açılması yoktur. Bağımsız analistlerin yıllık ~8 trilyon dolarlık toplam küresel iklim yatırım tahmini bir BM hedefi değildir ve öyle kullanılmamıştır.
+
+Heyetinizin yayımlanmış iletişim bilgisi: [EMAIL] — [MINISTRY] (kaynak: [SOURCE_URL]). Farklı bir resmî kanal tercih ederseniz lütfen bildiriniz.
+
+Daha fazla materyal almak istemiyorsanız "iletişim yok" yanıtı yeterlidir; bir daha yazmayacağım. Bu bir finansman talebi, onay iddiası veya resmî sunum değildir.
+
+Materyaller: xprize_package.html · country_submission.html · media_kit.html · XPRIZE_FACTCHECK.csv
+
+Saygılarımla,
+[Adınız] · [Kurum / bağımsız] · [Telefon] · [E-posta]
+Antalya, 12 Kasım 2026

@@ -1,0 +1,13 @@
+.env
+.env.*
+.dev.vars
+*.pem
+*.key
+wrangler.toml.local
+node_modules/
+.DS_Store
+# Never commit personal contact directories to a public repo
+ministry_contacts.csv
+submissions/
+submissions_manifest.csv
+*_contacts.csv
