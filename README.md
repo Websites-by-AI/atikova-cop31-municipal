@@ -27,3 +27,11 @@ Independent drafts. **Not** a UNFCCC document, no document symbol, no submission
 
 ## Local preview
 `python3 -m http.server 8080` in this folder, then open `http://localhost:8080/`.
+
+## Live addresses
+- **Cloudflare Pages (production):** https://atikova-cop31-municipal.pages.dev
+- Municipal file: https://atikova-cop31-municipal.pages.dev/municipality
+- Investor file: https://atikova-cop31-municipal.pages.dev/investors
+- **GitHub Pages (mirror):** https://websites-by-ai.github.io/atikova-cop31-municipal/
+
+Deploys are **manual** (`npx wrangler pages deploy . --project-name=atikova-cop31-municipal`); the repository is not yet linked to Pages for auto-build, and no credential is stored in this repository.
