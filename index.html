@@ -142,7 +142,7 @@ h2.sec+p.sub{color:var(--muted);font-size:14px;margin:0 0 16px}
     <a class="card" href="stats.html"><span class="k" data-i18n="c2k">Talep testi</span><h3 data-i18n="c2t">Geri bildirim panosu</h3><p data-i18n="c2p">Kaç kişi aradı, kaçı “işe yaradı” dedi, hangi konular aranıyor. IP ve çerez yok.</p><span class="more" data-i18n="more">Aç →</span></a>
     <a class="card" href="municipality.html"><span class="k" data-i18n="c3k">Belediye</span><h3 data-i18n="c3t">Belediye dosyası</h3><p data-i18n="c3p">Şehir için sade dille: ne yapılır, ne ölçülür, hangi maliyet kalemi düşer.</p><span class="more" data-i18n="more">Aç →</span></a>
     <a class="card" href="investors.html"><span class="k" data-i18n="c4k">Yatırımcı</span><h3 data-i18n="c4t">Yatırımcı notu</h3><p data-i18n="c4p">Pazar büyüklüğü, birim ekonomi, pilot planı — belediye metninden ayrı tutulur.</p><span class="more" data-i18n="more">Aç →</span></a>
-    <a class="card" href="https://huggingface.co/datasets/Sosa654321/cop31-meetings-antalya"><span class="k" data-i18n="c5k">Açık veri</span><h3 data-i18n="c5t">Hugging Face veri seti</h3><p data-i18n="c5p">JSONL + Parquet + SQLite FTS5 + rag.py. Kişisel veri yok, her satırda kaynak URL’si.</p><span class="more" data-i18n="more">Aç →</span></a>
+    <a class="card" href="https://huggingface.co/datasets/Sosa654321/cop31-meetings-antalya"><span class="k" data-i18n="c5k">Açık veri</span><h3 data-i18n="c5t">Hugging Face veri seti</h3><p data-i18n="c5p">Şu an 381 resmî satır yayında; 7.238 satırlık tam sürüm hazır, yazma anahtarı bekliyor. Parquet + kaynak raporu, kişisel veri yok, her satırda kaynak URL’si.</p><span class="more" data-i18n="more">Aç →</span></a>
     <a class="card" href="https://atikova.com"><span class="k">atikova.com</span><h3 data-i18n="c6t">Ana platform</h3><p data-i18n="c6p">Gıda atığı toplama modeli, 81 il haritası, politika platformu veCOP31 katılım planı.</p><span class="more" data-i18n="more">Aç →</span></a>
   </div>
 
@@ -190,7 +190,7 @@ const I18N = {
  'c2k':'Talep testi','c2t':'Geri bildirim panosu','c2p':'Kaç kişi aradı, kaçı “işe yaradı” dedi, hangi konular aranıyor. IP ve çerez yok.',
  'c3k':'Belediye','c3t':'Belediye dosyası','c3p':'Şehir için sade dille: ne yapılır, ne ölçülür, hangi maliyet kalemi düşer.',
  'c4k':'Yatırımcı','c4t':'Yatırımcı notu','c4p':'Pazar büyüklüğü, birim ekonomi, pilot planı — belediye metninden ayrı tutulur.',
- 'c5k':'Açık veri','c5t':'Hugging Face veri seti','c5p':'JSONL + Parquet + SQLite FTS5 + rag.py. Kişisel veri yok, her satırda kaynak URL’si.',
+ 'c5k':'Açık veri','c5t':'Hugging Face veri seti','c5p':'Şu an 381 resmî satır yayında; 7.238 satırlık tam sürüm hazır, yazma anahtarı bekliyor. Parquet + kaynak raporu, kişisel veri yok, her satırda kaynak URL’si.',
  'c6t':'Ana platform','c6p':'Gıda atığı toplama modeli, 81 il haritası, politika platformu ve COP31 katılım planı.',
  'more':'Aç →','n1t':'Sınırlar, açıkça.','n1b':'Veritabanı COP’un tamamı değil: dört resmî program + 8 pavyon takvimi, '+NROWS+' oturum; '+NODATE+' satırda kaynak gün yayınlamamış. Müzakere oturumları ve ikili görüşmeler hiçbir yerde yayınlanmıyor. Hiçbir oturuma katılınmadı, sahada doğrulanmadı. Bağımsız çalışma — UNFCCC ürünü değil, onay yok, hiçbir e-posta gönderilmedi.',
  'f.plat':'Platform','f.cop':'COP31','f.legal':'Şeffaflık','f.inv':'Yatırımcı notu',
@@ -207,7 +207,7 @@ const I18N = {
  'c2k':'Demand test','c2t':'Feedback board','c2p':'How many searched, how many said “useful”, which topics are asked for. No IPs, no cookies.',
  'c3k':'Municipal','c3t':'Municipal file','c3p':'For a city, in plain words: what to do, what to measure, which cost line falls.',
  'c4k':'Investor','c4t':'Investor note','c4p':'Market size, unit economics, pilot plan — kept apart from the municipal text.',
- 'c5k':'Open data','c5t':'Hugging Face dataset','c5p':'JSONL + Parquet + SQLite FTS5 + rag.py. No personal data, source URL on every row.',
+ 'c5k':'Open data','c5t':'Hugging Face dataset','c5p':'381 official rows are live now; the full 7,238-row build is ready and waiting on a write token. Parquet + source report, no personal data, source URL on every row.',
  'c6t':'Main platform','c6p':'The food-waste collection model, 81-province map, policy platform and COP31 participation plan.',
  'more':'Open →','n1t':'Limits, stated plainly.','n1b':'This is not the whole COP: '+NROWS+' sessions from four official programmes; '+NODATE+' rows where the source published no day. Negotiation sessions and bilaterals are published nowhere. Nothing was attended or verified on site. Independent artefact — not a UNFCCC product, not endorsed, no email was sent.',
  'f.plat':'Platform','f.cop':'COP31','f.legal':'Transparency','f.inv':'Investor note',
@@ -224,7 +224,7 @@ const I18N = {
  'c2k':'آزمون تقاضا','c2t':'تختهٔ بازخورد','c2p':'چند نفر جست‌وجو کردند، چند نفر گفتند «به کار آمد»، چه موضوع‌هایی خواسته می‌شود. بدون IP و کوکی.',
  'c3k':'شهرداری','c3t':'پروندهٔ شهرداری','c3p':'برای شهر، با زبان ساده: چه کاری، چه اندازه‌گیری، کدام ردیف هزینه کم می‌شود.',
  'c4k':'سرمایه‌گذار','c4t':'یادداشت سرمایه‌گذار','c4p':'اندازهٔ بازار، اقتصاد واحد، برنامهٔ پایلوت — جدا از متن شهرداری.',
- 'c5k':'داده باز','c5t':'دیتاست Hugging Face','c5p':'JSONL + Parquet + SQLite FTS5 + rag.py. بدون داده شخصی، لینک منبع روی هر ردیف.',
+ 'c5k':'داده باز','c5t':'دیتاست Hugging Face','c5p':'اکنون ۳۸۱ ردیف رسمی منتشر شده؛ نسخهٔ کامل ۷٬۲۳۸ ردیفی آماده است و منتظر کلید نوشتن است. Parquet + گزارش منبع، بدون دادهٔ شخصی، لینک منبع روی هر ردیف.',
  'c6t':'پلتفرم اصلی','c6p':'مدل جمع‌آوری ضایعات غذا، نقشهٔ ۸۱ استان، پلتفرم سیاست و برنامهٔ حضور در COP31.',
  'more':'باز کن →','n1t':'محدودیت‌ها، صریح.','n1b':'این تمام COP نیست: '+NROWS+' نشست از چهار برنامهٔ رسمی؛ '+NODATE+' ردیف که منبع روزی منتشر نکرده. نشست‌های مذاکره و دیدارهای دوجانبه هیچ‌جا منتشر نمی‌شوند. در هیچ نشستی حضور نداشته‌ایم. اثر مستقل — محصول UNFCCC نیست، تأیید نشده، هیچ ایمیلی ارسال نشده.',
  'f.plat':'پلتفرم','f.cop':'COP31','f.legal':'شفافیت','f.inv':'یادداشت سرمایه‌گذار',
