@@ -1,8 +1,7 @@
-# NO SECRETS IN THIS FILE. Provide credentials only via environment variables
-# CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID, or `wrangler login`.
-name = "cop31-atikova"
-compatibility_date = "2026-11-12"
+name = "atikova-cop31-municipal"
+compatibility_date = "2026-11-01"
 pages_build_output_dir = "."
 
-[env.production]
-name = "cop31-atikova"
+[[kv_namespaces]]
+binding = "FEEDBACK_KV"
+id = "24d87f708b7d469a8f17e649320efe24"
