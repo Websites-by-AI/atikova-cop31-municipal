@@ -1,55 +1,113 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>COP31 arama — geri bildirim panosu / feedback board</title>
+<!doctype html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geri bildirim panosu — COP31 arama · atikova</title>
+<meta name="theme-color" content="#122f34">
 <style>
-body{margin:0;background:#f4f8f6;color:#132521;font:15.5px/1.65 'Segoe UI',Tahoma,Arial,sans-serif}
-.top{background:#fff;border-bottom:1px solid #d8e7e1;padding:9px 6vw;font-size:13px}
-.top a{color:#0e5d50;text-decoration:none;margin-right:16px;font-weight:600}
-main{max-width:880px;margin:0 auto;padding:22px 6vw 60px}
-h1{font-size:23px;margin:14px 0 6px;color:#0e3b31}
-p{font-size:14.2px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
-.c{background:#fff;border:1px solid #d8e7e1;border-radius:11px;padding:14px}
-.c b{display:block;font-size:26px;color:#0e5d50}
-.c span{font-size:12.4px;color:#4b6a63}
-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d8e7e1;font-size:13.5px;margin:10px 0}
-th{background:#eaf3ee;text-align:left;padding:8px 10px;color:#0f3d2e}
-td{padding:7px 10px;border-top:1px solid #e9f0ec}
-.warn{background:#fdf3e7;border:1px solid #eddcc4;border-radius:10px;padding:12px 15px;font-size:13.3px;color:#6d3d10;margin:16px 0}
-footer{background:#fff;border-top:1px solid #d8e7e1;padding:15px 6vw;font-size:12.3px;color:#517168}
-</style></head><body>
-<div class="top"><a href="index.html">← Ana sayfa</a><a href="meetings.html">Arama</a><a href="/api/feedback">Ham JSON</a></div>
-<main>
-<h1>Bu özellik isteniyor mu? — geri bildirim panosu</h1>
-<p>Arama sayfasındaki 👍 / 👎 oyları ve isteğe bağlı notlar. Sunucuda yalnızca <b>sorgu metni + oy + not</b> tutulur; IP, çerez, kullanıcı kimliği <b>yok</b>. 180 gün sonra otomatik silinir.</p>
-<div class="cards">
-  <div class="c"><b id="n">–</b><span>toplam geri bildirim</span></div>
-  <div class="c"><b id="pct">–</b><span>“işe yaradı” oranı</span></div>
-  <div class="c"><b id="up">–</b><span>👍</span></div>
-  <div class="c"><b id="down">–</b><span>👎</span></div>
-</div>
-<div id="state" class="warn" hidden></div>
-<h2 style="font-size:17px;color:#0e5d50;border-bottom:2px solid #d8e7e1;padding-bottom:6px">En çok arananlar</h2>
-<table id="tq"><tr><th>Sorgu</th><th style="text-align:right">Adet</th></tr></table>
-<h2 style="font-size:17px;color:#0e5d50;border-bottom:2px solid #d8e7e1;padding-bottom:6px">Notlar</h2>
-<table id="tc"><tr><th>Oy</th><th>Sorgu</th><th>Not</th></tr></table>
-<p style="font-size:12.8px;color:#4b6a63">Veri yoksa tablo boş görünür — bu, kimsenin henüz oy vermediği anlamına gelir, “kimse istemiyor” değil. Anlamlı bir sinyal için 30+ oy gerekir.</p>
+:root{--ink:#172e35;--muted:#829099;--line:#e9eeed;--green:#0b8c75;--dark:#122f34;--bg:#f7f9f8;--lime:#bde394;--lime2:#d3ed8c;--deep:#173c32;--cream:#f6f7f0;--card:#fff;--serif:Georgia,"Times New Roman",serif;--sans:Inter,-apple-system,"Segoe UI",Roboto,Tahoma,Arial,sans-serif;--shadow2:0 2px 10px rgba(18,47,52,.06)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 var(--sans)}
+a{color:var(--green)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+.sc-header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+.sc-header-inner{display:flex;align-items:center;gap:18px;height:66px}
+.fc-logo{display:inline-flex;align-items:center;gap:9px;font:600 21px/1 var(--sans);letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.fc-logo-mark{display:inline-flex;align-items:flex-end;gap:2.5px;height:19px}
+.fc-logo-mark span{display:block;width:4px;border-radius:2px;background:var(--green)}
+.fc-logo-mark span:nth-child(1){height:9px;opacity:.55}.fc-logo-mark span:nth-child(2){height:19px}.fc-logo-mark span:nth-child(3){height:13px;background:var(--lime)}
+.fc-logo-period{color:var(--green)}
+.sc-nav{margin-inline-start:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sc-nav a.sc-toplink{color:#2c474e;text-decoration:none;font-size:14.2px;font-weight:500;padding:8px 11px;border-radius:9px}
+.sc-nav a.sc-toplink:hover{background:var(--cream);color:var(--deep)}
+.hero{background:linear-gradient(155deg,#122f34 0%,#173c32 60%,#1b4b39 100%);color:#eef6f2;padding:34px 0 30px;margin-bottom:20px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font:600 11.2px/1 var(--sans);letter-spacing:.17em;text-transform:uppercase;color:var(--lime);margin-bottom:12px}
+.eyebrow:before{content:"";width:24px;height:2px;background:var(--lime)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(24px,3.6vw,34px);margin:0 0 10px;line-height:1.18}
+h1 em{font-style:normal;color:var(--lime)}
+.hero p{margin:0;font-size:14.6px;color:#cfe0d8;max-width:70ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:20px 0}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow2)}
+.c b{display:block;font:600 30px/1.1 var(--serif);color:var(--green)}
+.c span{font-size:12.5px;color:var(--muted)}
+h2{font-family:var(--serif);font-weight:400;font-size:20px;color:var(--deep);margin:26px 0 10px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13.6px}
+th{background:var(--cream);text-align:start;padding:10px 13px;color:var(--deep);font-weight:600}
+td{padding:9px 13px;border-top:1px solid var(--line)}
+.bar{height:6px;background:#e7f0ec;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--lime))}
+.warn{background:#fdf8ec;border:1px solid #ecdfc4;border-radius:14px;padding:15px 18px;font-size:13.6px;color:#5c4a24;margin:16px 0}
+.small{font-size:12.9px;color:var(--muted)}
+.fc-footer{background:var(--dark);color:#c9dcd6;margin-top:40px;padding:26px 0 20px}
+.sc-footer-legal{font-size:12.1px;color:#8aa6a0;display:flex;flex-wrap:wrap;gap:10px 18px}
+.sc-footer-legal a{color:#c9dcd6}
+</style>
+</head>
+<body>
+<header class="sc-header"><div class="wrap sc-header-inner">
+  <a class="fc-logo" href="index.html"><span class="fc-logo-mark"><span></span><span></span><span></span></span>atikova<span class="fc-logo-period">.</span></a>
+  <nav class="sc-nav">
+    <a class="sc-toplink" href="index.html">Ana sayfa</a>
+    <a class="sc-toplink" href="meetings.html">Arama</a>
+    <a class="sc-toplink" href="/api/feedback">Ham JSON</a>
+    <a class="sc-toplink" href="https://atikova.com">atikova.com</a>
+  </nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">Talep testi · demand test</div>
+  <h1>Bu özellik <em>gerçekten</em> isteniyor mu?</h1>
+  <p>Arama sayfasındaki 👍 / 👎 ve isteğe bağlı notlar burada toplanır. Sunucuda yalnızca <b>sorgu metni + oy + not + dil</b> tutulur; IP yok, çerez yok, kullanıcı kimliği yok. 180 gün sonra otomatik silinir.</p>
+</div></section>
+
+<main class="wrap">
+  <div class="cards">
+    <div class="c"><b id="n">–</b><span>toplam geri bildirim</span></div>
+    <div class="c"><b id="pct">–</b><span>“işe yaradı” oranı</span></div>
+    <div class="c"><b id="up">–</b><span>👍 Evet</span></div>
+    <div class="c"><b id="down">–</b><span>👎 Hayır</span></div>
+  </div>
+  <div class="warn" id="state" hidden></div>
+
+  <h2>En çok arananlar</h2>
+  <table id="tq"><tr><th>Sorgu</th><th style="text-align:end;width:90px">Adet</th></tr></table>
+
+  <h2>Notlar</h2>
+  <table id="tc"><tr><th style="width:64px">Oy</th><th style="width:30%">Sorgu</th><th>Not</th></tr></table>
+
+  <div class="warn">
+    <b>Nasıl okunur.</b> Tablo boşsa kimse henüz oy vermemiş demektir — “kimse istemiyor” değil.
+    Anlamlı bir sinyal için <b>30+ oy</b> gerekir; altında sayı gürültüdür. Oylar dil bazında da sayılabilir
+    (<code>/api/feedback</code> çıktısındaki <code>topQueries</code> ve <code>comments</code>).
+  </div>
+  <p class="small">Veri kaynağı: <a href="/api/feedback">/api/feedback</a> · kod: <code>functions/api/feedback.js</code> · depolama: Cloudflare KV (FEEDBACK_KV).</p>
 </main>
-<footer>Independent artefact · not a UNFCCC product · no tracking, no IPs, no cookies.</footer>
+
+<footer class="fc-footer"><div class="wrap sc-footer-legal">
+  <span>Bağımsız araştırma · UNFCCC ürünü değil · onay yok · kişisel veri yok · takip yok.</span>
+  <span style="margin-inline-start:auto">© 2026 atikova · cop31-ai</span>
+</div></footer>
+
 <script>
 fetch('/api/feedback').then(r => r.json()).then(d => {
   document.getElementById('n').textContent = d.n ?? '–';
   document.getElementById('up').textContent = d.up ?? '–';
   document.getElementById('down').textContent = d.down ?? '–';
-  document.getElementById('pct').textContent = (d.wantFeaturePct === null || d.wantFeaturePct === undefined) ? '–' : d.wantFeaturePct + '%';
+  document.getElementById('pct').textContent = (d.wantFeaturePct == null) ? '–' : d.wantFeaturePct + '%';
   const st = document.getElementById('state');
   if (!d.configured) { st.hidden = false; st.textContent = 'Bu kurulumda kalıcı kayıt kapalı (KV bağlı değil) — oylar tutulmuyor.'; }
   const tq = document.getElementById('tq');
-  (d.topQueries || []).forEach(([q, c]) => { const tr = tq.insertRow(); tr.innerHTML = `<td>${q}</td><td style="text-align:right">${c}</td>`; });
+  (d.topQueries || []).forEach(([q, c]) => {
+    const tr = tq.insertRow(); tr.innerHTML = `<td>${q}</td><td style="text-align:end;font-variant-numeric:tabular-nums">${c}</td>`;
+  });
   const tc = document.getElementById('tc');
-  (d.comments || []).slice().reverse().forEach(x => { const tr = tc.insertRow(); tr.innerHTML = `<td>${x.vote}</td><td>${(x.q||'').slice(0,40)}</td><td>${(x.comment||'').slice(0,200)}</td>`; });
+  (d.comments || []).slice().reverse().forEach(x => {
+    const tr = tc.insertRow(); tr.innerHTML = `<td>${x.vote}</td><td>${(x.q||'').slice(0,48)}</td><td>${(x.comment||'').slice(0,300)}</td>`;
+  });
 }).catch(() => {
   const st = document.getElementById('state'); st.hidden = false;
-  st.textContent = 'API bu ortamda yok (ör. GitHub Pages kopyası) — geri bildirim panosu yalnızca Cloudflare sürümünde çalışır.';
+  st.textContent = 'API bu ortamda yok (ör. GitHub Pages kopyası) — pano yalnızca Cloudflare sürümünde çalışır.';
 });
 </script>
 </body></html>

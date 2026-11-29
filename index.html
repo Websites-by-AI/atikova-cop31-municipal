@@ -1,90 +1,256 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>COP31 Antalya — Zero Waste / waste-to-value proposal hub</title>
+<!doctype html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>atikova · COP31 AI arama — yayınlanmış oturumlarda niyetle arama</title>
+<meta name="description" content="COP31 Antalya 2026: yayınlanmış dört programda niyetle arama, belediye dosyası, yatırımcı notu ve açık veri. Bağımsız çalışma.">
+<meta name="theme-color" content="#122f34">
 <style>
-:root{--ink:#122b29;--g:#0e5d50;--line:#d8e7e1}*{box-sizing:border-box}
-body{margin:0;background:#f6f9f8;color:var(--ink);font:16px/1.7 'Segoe UI',Tahoma,Arial,sans-serif}
-header{background:linear-gradient(115deg,#0b413a,#177c69);color:#fff;padding:38px 7vw 30px}
-h1{margin:0 0 8px;font-size:30px;line-height:1.35}p{margin:6px 0;opacity:.94;font-size:14.5px}
-.note{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.3);border-radius:9px;padding:11px 15px;margin-top:16px;font-size:13px}
-main{max-width:1050px;margin:0 auto;padding:26px 6vw 70px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:16px;margin-top:20px}
-.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:19px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
-.card h2{margin:0 0 8px;font-size:18px;color:var(--g)}.card p{opacity:1;color:#3c5b54;font-size:13.5px}
-a.go{display:inline-block;margin-top:10px;background:var(--g);color:#fff;text-decoration:none;padding:8px 14px;border-radius:7px;font-size:13px}
-.tag{display:inline-block;background:#e8f4f0;color:var(--g);border-radius:20px;padding:3px 10px;font-size:11.5px;margin-bottom:9px}
-h2.sec{color:var(--g);font-size:19px;border-bottom:2px solid var(--line);padding-bottom:7px;margin-top:34px}
-ul{padding-inline-start:22px}li{margin:6px 0;font-size:14px}
-footer{background:#fff;border-top:1px solid var(--line);padding:16px 6vw;font-size:12px;color:#517168}
-footer a{color:var(--g)}
-.door{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:16px 0 6px}
-.door .card{border-left:4px solid var(--g)}
-.door .card.inv{border-left-color:#153a5b}
-.rule{background:#fdf3e7;border:1px solid #eddcc4;border-radius:10px;padding:12px 15px;font-size:13px;color:#6d3d10;margin:14px 0}
-</style></head><body>
-<header><h1>COP31 Antalya — Zero Waste &amp; waste-to-value proposal hub</h1>
-<p>Independent research and draft materials prepared 9–12 November 2026, Antalya, Türkiye.</p>
-<p>Self-contained static site · no external scripts, fonts or trackers · no API tokens or secrets embedded.</p>
-<div class="note"><b>Status:</b> independent drafts. Not a UN position, not an endorsed initiative, not a funding commitment, not a submission by any government. No email has been sent. The full ministry contact directory is deliberately not published on this public site.</div></header>
-<main>
+:root{--ink:#172e35;--muted:#829099;--line:#e9eeed;--green:#0b8c75;--dark:#122f34;--bg:#f7f9f8;--lime:#bde394;--lime2:#d3ed8c;--deep:#173c32;--cream:#f6f7f0;--card:#fff;
+--serif:Georgia,"Times New Roman",serif;--sans:Inter,-apple-system,"Segoe UI",Roboto,Tahoma,Arial,sans-serif;--fa:"Vazirmatn",Tahoma,Arial,sans-serif;--shadow:0 8px 30px rgba(18,47,52,.07);--shadow2:0 2px 10px rgba(18,47,52,.06)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 var(--sans);-webkit-font-smoothing:antialiased}
+html[lang="fa"] body{font-family:var(--fa);line-height:1.85}
+a{color:var(--green)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.sc-header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+.sc-header-inner{display:flex;align-items:center;gap:18px;height:66px}
+.fc-logo{display:inline-flex;align-items:center;gap:9px;font:600 21px/1 var(--sans);letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.fc-logo-mark{display:inline-flex;align-items:flex-end;gap:2.5px;height:19px}
+.fc-logo-mark span{display:block;width:4px;border-radius:2px;background:var(--green)}
+.fc-logo-mark span:nth-child(1){height:9px;opacity:.55}
+.fc-logo-mark span:nth-child(2){height:19px}
+.fc-logo-mark span:nth-child(3){height:13px;background:var(--lime)}
+.fc-logo-period{color:var(--green)}
+.sc-nav{margin-inline-start:auto;display:flex;align-items:center;gap:6px}
+.sc-nav a.sc-toplink{color:#2c474e;text-decoration:none;font-size:14.2px;font-weight:500;padding:8px 11px;border-radius:9px}
+.sc-nav a.sc-toplink:hover{background:var(--cream);color:var(--deep)}
+.langsw{display:inline-flex;align-items:center;gap:2px;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:3px;margin-inline-start:6px}
+.langsw button{border:0;background:transparent;font:600 12.4px/1 var(--sans);color:#4d6a70;padding:7px 10px;border-radius:999px;cursor:pointer}
+.langsw button[aria-pressed="true"]{background:var(--dark);color:#fff}
+.sc-cta{background:var(--dark);color:#fff;text-decoration:none;font:600 13.6px/1 var(--sans);padding:12px 17px;border-radius:999px;margin-inline-start:8px;white-space:nowrap}
+.sc-cta:hover{background:var(--green)}
+.burger{display:none;margin-inline-start:auto;background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:9px 11px;cursor:pointer}
+@media(max-width:900px){.sc-nav{display:none;position:absolute;top:66px;inset-inline:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:12px 18px 16px;gap:4px}.sc-nav.open{display:flex}.burger{display:block}.langsw{align-self:flex-start;margin:8px 0 4px}.sc-cta{align-self:flex-start;margin:6px 0 0}}
+.hero{position:relative;background:radial-gradient(120% 130% at 88% -10%,rgba(189,227,148,.20) 0%,rgba(189,227,148,0) 55%),linear-gradient(155deg,#122f34 0%,#173c32 58%,#1b4b39 100%);color:#eef6f2;padding:50px 0 92px;overflow:hidden}
+.hero:after{content:"";position:absolute;inset-inline-end:-60px;top:-60px;width:340px;height:340px;border-radius:50%;border:1px solid rgba(189,227,148,.18)}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font:600 11.4px/1 var(--sans);letter-spacing:.17em;text-transform:uppercase;color:var(--lime);margin-bottom:16px}
+.eyebrow:before{content:"";width:26px;height:2px;background:var(--lime)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(29px,4.6vw,48px);line-height:1.13;margin:0 0 14px;letter-spacing:-.015em;max-width:20em}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p.lead{margin:0;font-size:15.8px;line-height:1.68;max-width:64ch;color:#cfe0d8}
+.pillline{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pill{background:rgba(255,255,255,.09);border:1px solid rgba(189,227,148,.24);color:#dff0e3;border-radius:999px;padding:6px 12px;font-size:12.3px}
+.searchcard{position:relative;margin-top:-60px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:18px}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap}
+.inputwrap{position:relative;flex:1 1 380px;min-width:240px}
+.inputwrap svg{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+input[type=search]{width:100%;font:15.5px/1.4 var(--sans);padding:15px 15px 15px 44px;border:1.5px solid #dfe9e6;border-radius:12px;background:#fbfdfc;color:var(--ink)}
+html[dir="rtl"] input[type=search]{padding:15px 44px 15px 15px}
+input[type=search]:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(11,140,117,.10)}
+button.go{background:var(--green);color:#fff;border:0;border-radius:12px;padding:15px 26px;font:600 15px/1 var(--sans);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button.go:hover{background:#0a7a66}
+.hint{font-size:12.6px;color:var(--muted);margin-top:11px}
+main{padding-bottom:10px}
+h2.sec{font-family:var(--serif);font-weight:400;font-size:clamp(21px,2.8vw,28px);color:var(--deep);margin:38px 0 4px}
+h2.sec+p.sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow2);display:flex;flex-direction:column;gap:7px;text-decoration:none;color:inherit;transition:.14s}
+.card:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(18,47,52,.10);border-color:#d6e6df}
+.card .k{font:700 10.6px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--green)}
+.card h3{margin:0;font:600 16.6px/1.35 var(--sans);color:#12333a}
+.card p{margin:0;font-size:13.4px;color:#4d6a70;line-height:1.6}
+.card .more{margin-top:auto;font-size:12.6px;font-weight:600;color:var(--green)}
+.note{background:#fdf8ec;border:1px solid #ecdfc4;border-radius:16px;padding:18px 20px;margin:26px 0;font-size:13.8px;line-height:1.72;color:#5c4a24}
+.note b{color:#4a3a16}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+.fc-footer{background:var(--dark);color:#c9dcd6;margin-top:44px;padding:44px 0 22px}
+.sc-footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:26px}
+.sc-footer-brand .fc-logo{color:#fff;margin-bottom:12px}
+.sc-footer-tagline{font-family:var(--serif);font-size:17px;color:#eaf5ee;margin:0 0 10px}
+.sc-footer-about{font-size:12.9px;line-height:1.72;color:#9db8b2;margin:0 0 12px;max-width:36ch}
+.sc-footer-contact{list-style:none;padding:0;margin:0;font-size:12.7px;color:#9db8b2;display:flex;align-items:center;gap:7px}
+.sc-footer-title{font-size:11.6px;letter-spacing:.15em;text-transform:uppercase;color:var(--lime);margin:0 0 11px;font-weight:700}
+.sc-footer-col ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.sc-footer-col a{color:#c9dcd6;text-decoration:none;font-size:13.2px}
+.sc-footer-col a:hover{color:#fff;text-decoration:underline}
+.sc-footer-legal{border-top:1px solid rgba(255,255,255,.10);margin-top:30px;padding-top:16px;font-size:12.1px;color:#8aa6a0;display:flex;flex-wrap:wrap;gap:10px 18px}
+@media(max-width:900px){.sc-footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.sc-footer-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
 
-<div style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0 6px;box-shadow:0 2px 10px rgba(0,0,0,.06)">
-  <form action="meetings.html" method="get" style="display:flex;gap:9px;flex-wrap:wrap">
-    <input name="q" type="search" placeholder="COP31 oturum ara — örn. metan · 11 kasım sabah atık finansmanı · gençlik 6. gün"
-      style="flex:1 1 340px;min-width:220px;font:15px/1.4 inherit;padding:12px 14px;border:1.5px solid #d8e7e1;border-radius:9px;background:#fbfdfc" aria-label="COP31 oturum ara">
-    <button type="submit" style="background:#0e5d50;color:#fff;border:0;border-radius:9px;padding:12px 22px;font:600 15px/1 inherit;cursor:pointer">Ara / Search</button>
-  </form>
-  <div style="font-size:12.6px;color:#4b6a63;margin-top:9px">381 yayınlanmış oturum · retrieval + bilgi grafiği (KG) · her satırda kaynak linki · tarayıcıda çalışır, takip yok · <a href="meetings.html" style="color:#0e5d50">gelişmiş filtreler →</a></div>
-</div>
-<h2 class="sec" style="margin-top:14px">İki ayrı belge — iki ayrı muhatap / Two audiences, two documents</h2>
-<p style="font-size:14px;max-width:60em;color:#41615a">Kasım 2026'da Antalya Büyükşehir Belediyesi'ndeki bir değerlendirmede proje, <b>yatırımcı diliyle</b> yazıldığı için reddedildi (pazar büyüklüğü, kâr marjı, yazılım platformu terimleri). Bu yüzden site iki ayrı kapıya ayrıldı. A municipal reviewer rejected the investor framing; the site now has two doors.</p>
-<div class="door">
-<div class="card">
-<span class="tag">Belediye · Türkçe</span>
-<h2>Belediye dosyası — toplama maliyeti</h2>
-<p>Kamyon, konteyner, sefer, bütçe, şikâyet, turist dili. Tek sayfa + 90 günlük plan + 12 soru-cevap. <b>Milyar dolar yok, kâr marjı yok, lisans yok, nakit maliyet sıfır.</b></p>
-<a class="go" href="municipality.html">Belediye sayfası →</a>
-<a class="go" href="MUNICIPALITY_ONEPAGER_TR.pdf" style="background:#e8f4f0;color:#0e5d50">Tek sayfa PDF</a>
-</div>
-<div class="card inv">
-<span class="tag">Investor · English</span>
-<h2>Investor file — sizing &amp; margins</h2>
-<p>Where the $1.8bn comes from, what it is not, the corrected margin math, and the evidence that survives diligence. Explicitly kept out of every municipal document.</p>
-<a class="go" href="investors.html" style="background:#153a5b">Investor file →</a>
-<a class="go" href="INVESTOR_NOTE_MARKET_SIZING.md" style="background:#eaf0f5;color:#153a5b">Note (MD)</a>
-</div>
-</div>
-<div class="rule"><b>Kural / Rule:</b> the investor deck is never handed to a municipality. The municipal one-pager contains no market size, no margin and no software-sales language.</div>
+<header class="sc-header">
+  <div class="wrap sc-header-inner">
+    <a class="fc-logo" href="index.html" aria-label="Atikova home"><span class="fc-logo-mark"><span></span><span></span><span></span></span>atikova<span class="fc-logo-period">.</span></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="sc-nav">☰</button>
+    <nav class="sc-nav" id="sc-nav" aria-label="Main">
+      <a class="sc-toplink" href="meetings.html" data-i18n="nav.search">Arama</a>
+      <a class="sc-toplink" href="https://atikova.com/cop31-guide" data-i18n="nav.guide">COP31 rehberi</a>
+      <a class="sc-toplink" href="https://atikova.com/knowledge" data-i18n="nav.kg">Bilgi grafiği</a>
+      <a class="sc-toplink" href="municipality.html" data-i18n="nav.muni">Belediye dosyası</a>
+      <a class="sc-toplink" href="stats.html" data-i18n="nav.fb">Geri bildirim</a>
+      <div class="langsw" role="group" aria-label="Language">
+        <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="fa" aria-pressed="false">فا</button>
+      </div>
+      <a class="sc-cta" href="https://atikova.com/#connect" data-i18n="nav.cta">Bağlantı kur</a>
+    </nav>
+  </div>
+</header>
 
-<div class="cards">
-<div class="card"><span class="tag">NEW · search</span><h2>COP31 session search — 381 published sessions</h2><p>Type an intent ("waste finance on 11 november morning", "methane", "youth day 6"): the page parses date · time · topic · pavilion and returns sessions with their source links. Runs in the browser, no tracking. Same table is an open dataset on Hugging Face (JSONL + Parquet + SQLite FTS5 + <code>rag.py</code>).</p><a class="go" href="meetings.html">Open search →</a> <a class="go" href="https://huggingface.co/datasets/Sosa654321/cop31-meetings-antalya" style="background:#e8f4f0;color:#0e5d50">Dataset on HF</a></div>
-<div class="card"><div class="card"><span class="tag">NEW · belediye</span><h2>Tek sayfa · 90 günlük pilot (TR / EN / FA)</h2><p>Antalya Büyükşehir Belediyesi için tek sayfa: sorun, üç adım, kazanç tablosu, beş gösterge, istenenler (para değil), 90 günün çıktıları. Yatırımcı rakamı içermez.</p><a class="go" href="MUNICIPALITY_ONEPAGER_TR.pdf">TR PDF</a> <a class="go" href="MUNICIPALITY_ONEPAGER_EN.pdf" style="background:#e8f4f0;color:#0e5d50">EN PDF</a> <a class="go" href="MUNICIPALITY_ONEPAGER_FA.pdf" style="background:#e8f4f0;color:#0e5d50">FA PDF</a></div>
-<div class="card"><span class="tag">NEW · belediye</span><h2>12 soru – 12 cevap · 90 günlük plan</h2><p>Belediyenin gerçek soruları: kim ödüyor, lisans var mı, KVKK, personel, sonuç kötü çıkarsa. Ayrıca hafta hafta 90 günlük takvim ve ret sonrası 60 saniyelik cevap.</p><a class="go" href="MUNICIPALITY_FAQ_TR.pdf">FAQ PDF</a> <a class="go" href="MUNICIPALITY_PILOT_TR.pdf" style="background:#e8f4f0;color:#0e5d50">Pilot planı</a> <a class="go" href="MUNICIPALITY_REBUTTAL_TR.pdf" style="background:#e8f4f0;color:#0e5d50">60 saniye</a></div>
-<div class="card"><span class="tag">Standart format</span><h2>COP31 standard submission · EN / FA</h2><p>80 paragraf, 6 ek, 30 beceri: Annex V (UN önerileri) ve Annex VI (yapısal eleştiri) dahil. Independent non-paper; UNFCCC belgesi değil.</p><a class="go" href="COP31_SUBMISSION_EN.pdf">EN PDF</a> <a class="go" href="COP31_SUBMISSION_FA.pdf" style="background:#e8f4f0;color:#0e5d50">FA PDF</a> <a class="go" href="SKILLS_30_UNFCCC_SUBMISSION.pdf" style="background:#e8f4f0;color:#0e5d50">30 beceri</a></div>
-<div class="card"><span class="tag">Video + podcast</span><h2>UN önerileri · Türkçe video + podcast</h2><p>96 saniyelik video ve 4:07 podcast: BM'nin ne önerdiği, COP kararları, yedi yapısal mekanizma ve "bir çocuk da yapabilirdi" bölümü. Altyazı SRT/VTT dahil.</p><a class="go" href="VIDEO_UN_SUGGESTIONS_TR.mp4">Video</a> <a class="go" href="PODCAST_UN_SUGGESTIONS_TR.mp3" style="background:#e8f4f0;color:#0e5d50">Podcast</a></div>
-<div class="card"><span class="tag">ارائه در کاپ</span><h2>PowerPoint · 14 اسلاید</h2><p>دک ارائه انگلیسی برای پاویون: تعهد ۱۰۰ میلیارد، اصلاح رقم ۱ تریلیون، الگوی XPRIZE، سازوکار اجرایی، پنج شاخص، درخواست یک جمله ای، خطوط قرمز و منابع. همراه پادکست ۷ دقیقه ای و صدای ویدیو ۸۳ ثانیه ای.</p><a class="go" href="COP31_Pavilion_Presentation.pptx">PPTX</a> <a class="go" href="PODCAST_VIDEO_EN.html">Podcast + video</a></div>
-<div class="card"><span class="tag">English · podcast + video</span><h2>پادکست و ویدیو معرفی</h2><p>متن کامل پادکست انگلیسی با معرفی شما، اسکریپت ویدیو ۹۰ ثانیه با شات لیست و کپشن، به علاوه فایل صوتی و PDF.</p><a class="go" href="PODCAST_VIDEO_EN.html">Open →</a> <a class="go" href="PODCAST_VIDEO_EN.pdf">PDF</a></div>
-<div class="card"><span class="tag">برگه A4 پاویون</span><h2>Handout تک صفحه ای · ۶ زبان</h2><p>یک برگه A4 برای تحویل حضوری به هر پاویون: درخواست یک خطی، سازوکار اجرایی، ۱۳ رقم منبع دار و خطابه ۶۰ ثانیه. PDF جداگانه برای ترکیه، انگلیسی، اسپانیایی، آلمانی، ژاپنی و فارسی.</p><a class="go" href="PAVILION_HANDOUT_ALL.html">Open →</a> <a class="go" href="PAVILION_HANDOUT_ALL.pdf">PDF</a></div>
-<div class="card"><span class="tag">جدید · پاویون کشورها</span><h2>پیشنهاد ۱۰۰ میلیارد ← ۱ تریلیون</h2><p>سازوکار اجرایی نتیجه محور برای تصمیم پوششی کاپ ۳۱. شش زبان: انگلیسی، ترکی، اسپانیایی، آلمانی، ژاپنی، فارسی. فایل جداگانه و PDF برای هر پاویون.</p><a class="go" href="PAVILION_PROPOSAL_ALL.html">Open →</a> <a class="go" href="PAVILION_PROPOSAL_ALL.pdf">PDF</a></div>
-<div class="card"><span class="tag">جزییات پیشنهاد</span><h2>دو بخش: غذا + AI / کل صنعت پسماند</h2><p>شواهد اندازه گیری شده هوش مصنوعی در ضایعات غذا، اولویت جمع آوری (۶۰–۷۰٪ هزینه ها)، هفت لایه پسماند پنهان و راستی آزمایی صادقانه رقم ۲ تریلیون دلار. فارسی / English.</p><a class="go" href="PROPOSAL_DETAIL.html">Open →</a></div>
-<div class="card"><span class="tag">شروع از اینجا</span><h2>START HERE — خلاصه همه چیز</h2><p>همه درخواست ها ← فایل مربوطه، هشدار امنیتی توکن، ۵ جمله ممنوعه و تنها قدم باقی مانده برای دیپلوی.</p><a class="go" href="START_HERE.html">Open →</a></div>
-<div class="card"><span class="tag">12 Nov</span><h2>XPRIZE precedent package</h2><p>The $100M XPRIZE Carbon Removal winner (2025), the two waste-to-value runners-up, the corrected "$1 trillion" framing, candidate countries and email drafts in EN / TR / FA.</p><a class="go" href="xprize_package.html">Open →</a></div>
-<div class="card"><span class="tag">Interactive table</span><h2>Speakers &amp; meetings dashboard</h2><p>66 speakers, 76 Zero Waste Day sessions and published contacts from official COP31 sources. Click a row for a dossier, storyboard and sources.</p><a class="go" href="dashboard.html">Open →</a></div>
-<div class="card"><span class="tag">8 languages + photo</span><h2>Emergency media kit</h2><p>12 November press story, fact-check, 30/90-second scripts, photo policy and Q&amp;A in English, فارسی, Türkçe, العربية, Español, Français, 中文 and Русский.</p><a class="go" href="media_kit.html">Open →</a></div>
-<div class="card"><span class="tag">EN / TR / FA</span><h2>Country submission drafts</h2><p>Draft submission to the COP31 cover decision, suggested wording, and the official published focal-point sources. Public edition: contact directory removed.</p><a class="go" href="country_submission.html">Open →</a></div>
-<div class="card"><span class="tag">فارسی</span><h2>گزارش وضعیت مذاکرات</h2><p>کدام پرونده های کاپ ۳۱ به نتیجه رسید و کدام ها بی نتیجه ماند؛ جدول، پیش نویس مقاله سالانه و ۳۰ منبع.</p><a class="go" href="COP31_news_FA.html">باز کردن →</a></div>
-<div class="card"><span class="tag">Data</span><h2>Tables &amp; downloads</h2><p>Static speaker table, fact-check sheets, research sources and the negotiation status table.</p><a class="go" href="SPEAKERS_TABLE.md">speakers</a> <a class="go" href="XPRIZE_PACKAGE.md">XPRIZE</a> <a class="go" href="MEDIA_KIT_12NOV.md">media kit</a></div>
-<div class="card"><span class="tag">فایل کامل</span><h2>همه چیز در یک ZIP</h2><p>بستهٔ ATIKOVA COP31: اسناد، ۳۰ مهارت، زیرنویس‌ها، تلویزیون و پروندهٔ شهرداری. بدون توکن و بدون فهرست تماس خصوصی.</p><a class="go" href="ATIKOVA_COP31_PACK_FA.zip">Download ZIP →</a></div>
-<div class="card"><span class="tag">Index</span><h2>Index of all files</h2><p>Every artifact in the workspace with size and a one-line description — the map to everything on this site.</p><a class="go" href="INDEX_ALL_FILES.html">Open index →</a></div>
-</div>
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="hero.eyebrow">COP31 · Antalya, Türkiye · 9–20 Kasım 2026</div>
+    <h1 data-i18n-html="h1">Yayınlanmış COP31 programında <em>niyetle</em> arama.</h1>
+    <p class="lead" data-i18n="lead">Dört resmî program, tek indeks: 381 oturum. “11 Kasım sabah atık finansmanı” yazın; tarih, saat, konu ve pavyon otomatik çıkar. Her satırda kaynak linki, uydurma yok, takip yok.</p>
+    <div class="pillline">
+      <span class="pill">381 <span data-i18n="p1">oturum indeksli</span></span>
+      <span class="pill" data-i18n="p2">4 resmî program</span>
+      <span class="pill" data-i18n="p3">retrieval + bilgi grafiği</span>
+      <span class="pill" data-i18n="p4">takip yok · IP yok · çerez yok</span>
+    </div>
+  </div>
+</section>
 
-<h2 class="sec">What this site is, and is not</h2>
-<ul>
-<li><b>Independent drafts.</b> Not a UNFCCC document, no document symbol, no submission has been filed, no endorsement from any institution.</li>
-<li><b>No email has been sent</b> and no contact directory is published here.</li>
-<li><b>No fund, no tender, no fee</b> is requested anywhere in the municipal documents.</li>
-<li><b>Precedent is not partnership:</b> UNEP, ISWA, XPRIZE, Uber and COP31 are cited as public evidence, never as partners.</li>
-<li><b>Two dictionaries:</b> the municipal file uses trucks, bins, budget and complaints; market sizing and margins live only on the investor page.</li>
-</ul>
+<main class="wrap">
+  <div class="searchcard">
+    <form id="f" action="meetings.html" method="get" role="search">
+      <div class="searchrow">
+        <div class="inputwrap">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <input id="q" name="q" type="search" data-i18n-ph="ph" placeholder="örn. 11 kasım sabah atık finansmanı · metan · gençlik 6. gün" autocomplete="off" aria-label="Arama">
+        </div>
+        <input type="hidden" name="lang" id="langfield" value="tr">
+        <button class="go" type="submit">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <span data-i18n="btn.go">Ara</span>
+        </button>
+      </div>
+      <div class="hint" data-i18n-html="hint">Enter’a basmak da arar · filtreler (gün · program · saat) sonuç sayfasında · <a href="meetings.html">gelişmiş arama</a></div>
+    </form>
+  </div>
+
+  <h2 class="sec" data-i18n="s1">Bu alt alanda ne var</h2>
+  <p class="sub" data-i18n="s1s">Hepsi bağımsız çalışma; hiçbiri UNFCCC ürünü değil, onay yok.</p>
+  <div class="cards">
+    <a class="card" href="meetings.html"><span class="k">AI · RAG</span><h3 data-i18n="c1t">Oturum arama</h3><p data-i18n="c1p">381 yayınlanmış oturum, Türkçe ve İngilizce niyetle arama, tarih/saat/pavyon filtreleri.</p><span class="more" data-i18n="more">Aç →</span></a>
+    <a class="card" href="stats.html"><span class="k" data-i18n="c2k">Talep testi</span><h3 data-i18n="c2t">Geri bildirim panosu</h3><p data-i18n="c2p">Kaç kişi aradı, kaçı “işe yaradı” dedi, hangi konular aranıyor. IP ve çerez yok.</p><span class="more" data-i18n="more">Aç →</span></a>
+    <a class="card" href="municipality.html"><span class="k" data-i18n="c3k">Belediye</span><h3 data-i18n="c3t">Belediye dosyası</h3><p data-i18n="c3p">Şehir için sade dille: ne yapılır, ne ölçülür, hangi maliyet kalemi düşer.</p><span class="more" data-i18n="more">Aç →</span></a>
+    <a class="card" href="investors.html"><span class="k" data-i18n="c4k">Yatırımcı</span><h3 data-i18n="c4t">Yatırımcı notu</h3><p data-i18n="c4p">Pazar büyüklüğü, birim ekonomi, pilot planı — belediye metninden ayrı tutulur.</p><span class="more" data-i18n="more">Aç →</span></a>
+    <a class="card" href="https://huggingface.co/datasets/Sosa654321/cop31-meetings-antalya"><span class="k" data-i18n="c5k">Açık veri</span><h3 data-i18n="c5t">Hugging Face veri seti</h3><p data-i18n="c5p">JSONL + Parquet + SQLite FTS5 + rag.py. Kişisel veri yok, her satırda kaynak URL’si.</p><span class="more" data-i18n="more">Aç →</span></a>
+    <a class="card" href="https://atikova.com"><span class="k">atikova.com</span><h3 data-i18n="c6t">Ana platform</h3><p data-i18n="c6p">Gıda atığı toplama modeli, 81 il haritası, politika platformu veCOP31 katılım planı.</p><span class="more" data-i18n="more">Aç →</span></a>
+  </div>
+
+  <div class="note"><b data-i18n="n1t">Sınırlar, açıkça.</b> <span data-i18n-html="n1b">Veritabanı COP’un tamamı değil: dört resmî programdan 381 oturum; 27 satırda kaynak gün yayınlamamış. Müzakere oturumları ve ikili görüşmeler hiçbir yerde yayınlanmıyor. Hiçbir oturuma katılınmadı, sahada doğrulanmadı. Bağımsız çalışma — UNFCCC ürünü değil, onay yok, hiçbir e-posta gönderilmedi.</span></div>
 </main>
-<footer>Prepared independently, 9–12 November 2026 · Antalya · <a href="municipality.html">Municipal file (TR)</a> · <a href="investors.html">Investor file</a> · <a href="meetings.html">COP31 session search</a> · <a href="stats.html">feedback</a> · <a href="INDEX_ALL_FILES.html">Index</a> · <a href="DEPLOY.md">Deploy note</a></footer>
+
+<footer class="fc-footer">
+  <div class="wrap sc-footer-grid">
+    <div class="sc-footer-brand">
+      <a class="fc-logo" href="index.html"><span class="fc-logo-mark"><span></span><span></span><span></span></span>atikova<span class="fc-logo-period">.</span></a>
+      <p class="sc-footer-tagline" data-i18n="ftag">Gözden kaçanı değere çeviriyoruz.</p>
+      <p class="sc-footer-about" data-i18n="fabout">COP31 Antalya için bağımsız bir girişim: veri, toplama ve ölçülebilir bir pilot. Bu alt alan, yayınlanmış COP31 programlarında niyetle arama yapar.</p>
+      <ul class="sc-footer-contact"><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><span>Antalya, Türkiye</span></li></ul>
+    </div>
+    <div class="sc-footer-col"><h2 class="sc-footer-title" data-i18n="f.plat">Platform</h2><ul>
+      <li><a href="meetings.html" data-i18n="nav.search">Arama</a></li>
+      <li><a href="https://atikova.com/assistant">Ask the assistant</a></li>
+      <li><a href="https://atikova.com/knowledge" data-i18n="nav.kg">Bilgi grafiği</a></li>
+      <li><a href="https://atikova.com/map">Food-waste map</a></li></ul></div>
+    <div class="sc-footer-col"><h2 class="sc-footer-title" data-i18n="f.cop">COP31</h2><ul>
+      <li><a href="https://atikova.com/cop31-guide" data-i18n="nav.guide">COP31 rehberi</a></li>
+      <li><a href="municipality.html" data-i18n="nav.muni">Belediye dosyası</a></li>
+      <li><a href="investors.html" data-i18n="f.inv">Yatırımcı notu</a></li>
+      <li><a href="stats.html" data-i18n="nav.fb">Geri bildirim</a></li></ul></div>
+    <div class="sc-footer-col"><h2 class="sc-footer-title" data-i18n="f.legal">Şeffaflık</h2><ul>
+      <li><a href="https://huggingface.co/datasets/Sosa654321/cop31-meetings-antalya">Açık veri (Hugging Face)</a></li>
+      <li><a href="/api/ask?q=metan">API: /api/ask</a></li>
+      <li><a href="/api/feedback">API: /api/feedback</a></li>
+      <li><a href="https://atikova.com/policy">KVKK · gizlilik</a></li></ul></div>
+  </div>
+  <div class="wrap sc-footer-legal"><span data-i18n="flegal">Bağımsız araştırma · UNFCCC ürünü değil · onay yok · hiçbir oturuma katılınmadı · kişisel veri yok · her satırda kaynak linki.</span><span style="margin-inline-start:auto">© 2026 atikova · cop31-ai</span></div>
+</footer>
+
+<script>
+const NROWS = 381, NODATE = 27;
+const I18N = {
+ tr:{'nav.search':'Arama','nav.guide':'COP31 rehberi','nav.kg':'Bilgi grafiği','nav.muni':'Belediye dosyası','nav.fb':'Geri bildirim','nav.cta':'Bağlantı kur',
+ 'hero.eyebrow':'COP31 · Antalya, Türkiye · 9–20 Kasım 2026','h1':'Yayınlanmış COP31 programında <em>niyetle</em> arama.',
+ 'lead':'Dört resmî program, tek indeks: '+NROWS+' oturum. “11 Kasım sabah atık finansmanı” yazın; tarih, saat, konu ve pavyon otomatik çıkar. Her satırda kaynak linki, uydurma yok, takip yok.',
+ 'p1':'oturum indeksli','p2':'4 resmî program','p3':'retrieval + bilgi grafiği','p4':'takip yok · IP yok · çerez yok',
+ 'ph':'örn. 11 kasım sabah atık finansmanı · metan · gençlik 6. gün','btn.go':'Ara',
+ 'hint':'Enter’a basmak da arar · filtreler (gün · program · saat) sonuç sayfasında · <a href="meetings.html">gelişmiş arama</a>',
+ 's1':'Bu alt alanda ne var','s1s':'Hepsi bağımsız çalışma; hiçbiri UNFCCC ürünü değil, onay yok.',
+ 'c1t':'Oturum arama','c1p':NROWS+' yayınlanmış oturum, Türkçe ve İngilizce niyetle arama, tarih/saat/pavyon filtreleri.',
+ 'c2k':'Talep testi','c2t':'Geri bildirim panosu','c2p':'Kaç kişi aradı, kaçı “işe yaradı” dedi, hangi konular aranıyor. IP ve çerez yok.',
+ 'c3k':'Belediye','c3t':'Belediye dosyası','c3p':'Şehir için sade dille: ne yapılır, ne ölçülür, hangi maliyet kalemi düşer.',
+ 'c4k':'Yatırımcı','c4t':'Yatırımcı notu','c4p':'Pazar büyüklüğü, birim ekonomi, pilot planı — belediye metninden ayrı tutulur.',
+ 'c5k':'Açık veri','c5t':'Hugging Face veri seti','c5p':'JSONL + Parquet + SQLite FTS5 + rag.py. Kişisel veri yok, her satırda kaynak URL’si.',
+ 'c6t':'Ana platform','c6p':'Gıda atığı toplama modeli, 81 il haritası, politika platformu ve COP31 katılım planı.',
+ 'more':'Aç →','n1t':'Sınırlar, açıkça.','n1b':'Veritabanı COP’un tamamı değil: dört resmî programdan '+NROWS+' oturum; '+NODATE+' satırda kaynak gün yayınlamamış. Müzakere oturumları ve ikili görüşmeler hiçbir yerde yayınlanmıyor. Hiçbir oturuma katılınmadı, sahada doğrulanmadı. Bağımsız çalışma — UNFCCC ürünü değil, onay yok, hiçbir e-posta gönderilmedi.',
+ 'f.plat':'Platform','f.cop':'COP31','f.legal':'Şeffaflık','f.inv':'Yatırımcı notu',
+ 'ftag':'Gözden kaçanı değere çeviriyoruz.','fabout':'COP31 Antalya için bağımsız bir girişim: veri, toplama ve ölçülebilir bir pilot. Bu alt alan, yayınlanmış COP31 programlarında niyetle arama yapar.',
+ 'flegal':'Bağımsız araştırma · UNFCCC ürünü değil · onay yok · hiçbir oturuma katılınmadı · kişisel veri yok · her satırda kaynak linki.'},
+ en:{'nav.search':'Search','nav.guide':'COP31 guide','nav.kg':'Knowledge graph','nav.muni':'Municipal file','nav.fb':'Feedback','nav.cta':'Let’s connect',
+ 'hero.eyebrow':'COP31 · Antalya, Türkiye · 9–20 November 2026','h1':'Search the published COP31 programme by <em>intent</em>.',
+ 'lead':'Four official programmes, one index: '+NROWS+' sessions. Type “11 November morning waste finance”; date, hour, topic and pavilion are extracted for you. Every row keeps its source link — nothing invented, nothing tracked.',
+ 'p1':'sessions indexed','p2':'4 official programmes','p3':'retrieval + knowledge graph','p4':'no tracking · no IP · no cookies',
+ 'ph':'e.g. 11 november morning waste finance · methane · youth day 6','btn.go':'Search',
+ 'hint':'Enter searches too · day / programme / time filters live on the results page · <a href="meetings.html">advanced search</a>',
+ 's1':'What lives on this subdomain','s1s':'All independent work; none of it is a UNFCCC product, none is endorsed.',
+ 'c1t':'Session search','c1p':NROWS+' published sessions, Turkish and English intent parsing, day / programme / time filters.',
+ 'c2k':'Demand test','c2t':'Feedback board','c2p':'How many searched, how many said “useful”, which topics are asked for. No IPs, no cookies.',
+ 'c3k':'Municipal','c3t':'Municipal file','c3p':'For a city, in plain words: what to do, what to measure, which cost line falls.',
+ 'c4k':'Investor','c4t':'Investor note','c4p':'Market size, unit economics, pilot plan — kept apart from the municipal text.',
+ 'c5k':'Open data','c5t':'Hugging Face dataset','c5p':'JSONL + Parquet + SQLite FTS5 + rag.py. No personal data, source URL on every row.',
+ 'c6t':'Main platform','c6p':'The food-waste collection model, 81-province map, policy platform and COP31 participation plan.',
+ 'more':'Open →','n1t':'Limits, stated plainly.','n1b':'This is not the whole COP: '+NROWS+' sessions from four official programmes; '+NODATE+' rows where the source published no day. Negotiation sessions and bilaterals are published nowhere. Nothing was attended or verified on site. Independent artefact — not a UNFCCC product, not endorsed, no email was sent.',
+ 'f.plat':'Platform','f.cop':'COP31','f.legal':'Transparency','f.inv':'Investor note',
+ 'ftag':'Turning what’s overlooked into what’s possible.','fabout':'An independent venture for COP31 Antalya: data, collection and a pilot you can measure. This subdomain searches the published COP31 programmes by intent.',
+ 'flegal':'Independent research · not a UNFCCC product · not endorsed · nothing attended · no personal data · every row carries its source link.'},
+ fa:{'nav.search':'جست‌وجو','nav.guide':'راهنمای COP31','nav.kg':'گراف دانش','nav.muni':'پروندهٔ شهرداری','nav.fb':'بازخورد','nav.cta':'در تماس باشید',
+ 'hero.eyebrow':'COP31 · آنتالیا، ترکیه · ۹ تا ۲۰ نوامبر ۲۰۲۶','h1':'جست‌وجوی برنامهٔ منتشرشدهٔ COP31 با <em>نیت</em>.',
+ 'lead':'چهار برنامهٔ رسمی، یک ایندکس: '+NROWS+' نشست. بنویسید «۱۱ نوامبر صبح تأمین مالی پسماند»؛ تاریخ، ساعت، موضوع و پاویون خودکار استخراج می‌شود. هر ردیف لینک منبع دارد — چیزی ساخته نمی‌شود، چیزی ردیابی نمی‌شود.',
+ 'p1':'نشست ایندکس‌شده','p2':'۴ برنامهٔ رسمی','p3':'بازیابی + گراف دانش','p4':'بدون ردیابی · بدون IP · بدون کوکی',
+ 'ph':'مثال: ۱۱ نوامبر صبح تأمین مالی پسماند · متان · جوانان روز ۶','btn.go':'جست‌وجو',
+ 'hint':'Enter هم جست‌وجو می‌کند · فیلترها (روز · برنامه · ساعت) در صفحهٔ نتیجه · <a href="meetings.html">جست‌وجوی پیشرفته</a>',
+ 's1':'در این زیردامنه چه هست','s1s':'همه کار مستقل است؛ هیچ‌کدام محصول UNFCCC نیست و تأیید نشده.',
+ 'c1t':'جست‌وجوی نشست','c1p':NROWS+' نشست منتشرشده، تجزیهٔ نیت ترکی و انگلیسی، فیلتر روز/برنامه/ساعت.',
+ 'c2k':'آزمون تقاضا','c2t':'تختهٔ بازخورد','c2p':'چند نفر جست‌وجو کردند، چند نفر گفتند «به کار آمد»، چه موضوع‌هایی خواسته می‌شود. بدون IP و کوکی.',
+ 'c3k':'شهرداری','c3t':'پروندهٔ شهرداری','c3p':'برای شهر، با زبان ساده: چه کاری، چه اندازه‌گیری، کدام ردیف هزینه کم می‌شود.',
+ 'c4k':'سرمایه‌گذار','c4t':'یادداشت سرمایه‌گذار','c4p':'اندازهٔ بازار، اقتصاد واحد، برنامهٔ پایلوت — جدا از متن شهرداری.',
+ 'c5k':'داده باز','c5t':'دیتاست Hugging Face','c5p':'JSONL + Parquet + SQLite FTS5 + rag.py. بدون داده شخصی، لینک منبع روی هر ردیف.',
+ 'c6t':'پلتفرم اصلی','c6p':'مدل جمع‌آوری ضایعات غذا، نقشهٔ ۸۱ استان، پلتفرم سیاست و برنامهٔ حضور در COP31.',
+ 'more':'باز کن →','n1t':'محدودیت‌ها، صریح.','n1b':'این تمام COP نیست: '+NROWS+' نشست از چهار برنامهٔ رسمی؛ '+NODATE+' ردیف که منبع روزی منتشر نکرده. نشست‌های مذاکره و دیدارهای دوجانبه هیچ‌جا منتشر نمی‌شوند. در هیچ نشستی حضور نداشته‌ایم. اثر مستقل — محصول UNFCCC نیست، تأیید نشده، هیچ ایمیلی ارسال نشده.',
+ 'f.plat':'پلتفرم','f.cop':'COP31','f.legal':'شفافیت','f.inv':'یادداشت سرمایه‌گذار',
+ 'ftag':'آنچه دیده نمی‌شود را به ارزش تبدیل می‌کنیم.','fabout':'یک اقدام مستقل برای COP31 آنتالیا: داده، جمع‌آوری و پایلوت قابل اندازه‌گیری. این زیردامنه برنامه‌های منتشرشده را با نیت جست‌وجو می‌کند.',
+ 'flegal':'پژوهش مستقل · محصول UNFCCC نیست · تأیید نشده · در هیچ نشستی حضور نداشته · داده شخصی ندارد · هر ردیف لینک منبع دارد.'}
+};
+let LANG = (new URLSearchParams(location.search).get('lang') || 'tr').toLowerCase();
+if (!I18N[LANG]) LANG = 'tr';
+function apply(){
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG === 'fa' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el => { const v = I18N[LANG][el.dataset.i18n]; if (typeof v === 'string') el.textContent = v; });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { const v = I18N[LANG][el.dataset.i18nHtml]; if (typeof v === 'string') el.innerHTML = v; });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { const v = I18N[LANG][el.dataset.i18nPh]; if (typeof v === 'string') el.placeholder = v; });
+  document.querySelectorAll('.langsw button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
+  document.getElementById('langfield').value = LANG;
+}
+document.querySelectorAll('.langsw button').forEach(b => b.addEventListener('click', () => {
+  LANG = b.dataset.lang;
+  const u = new URL(location.href); u.searchParams.set('lang', LANG); history.replaceState(null, '', u);
+  apply();
+}));
+document.getElementById('burger').addEventListener('click', e => {
+  const n = document.getElementById('sc-nav'); n.classList.toggle('open');
+  e.currentTarget.setAttribute('aria-expanded', String(n.classList.contains('open')));
+});
+apply();
+</script>
 </body></html>

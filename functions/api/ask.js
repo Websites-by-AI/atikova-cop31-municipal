@@ -160,38 +160,61 @@ function search(q, opt = {}) {
   return { intent: it, terms: terms.map(x => x.term), rows, empty, suggest };
 }
 
-function compose(q, res) {
+const T = {
+  tr: {
+    none: (q, n) => `“${q}” için bu veritabanında eşleşme yok. Veritabanı yalnızca yayınlanmış programları kapsıyor (4 kaynak · ${n} oturum · 9–19 Kasım 2026). Konuyu genişletin, tarihi kaldırın veya aşağıdaki başlıklardan birine dokunun. Uydurma satır üretilmedi.`,
+    head: (q, c, w) => `“${q}” için ${c} oturum · ${w}.`,
+    allDays: 'tüm günler',
+    venue: 'Mekân', org: 'Düzenleyici', terms: 'Eşleşen terimler',
+    footer: 'Her satır bir veritabanı kaydından gelir; saat, salon ve link uydurulmaz.',
+    limits: 'Yalnızca yayınlanmış program alt kümesi · saatler basıldığı gibi (Antalya, UTC+3) · sahada doğrulanmadı · bağımsız çalışma, UNFCCC ürünü değil, onay yok',
+  },
+  en: {
+    none: (q, n) => `No match for “${q}” in this database. It covers published programmes only (4 sources · ${n} sessions · 9–19 Nov 2026). Broaden the topic, drop the date, or tap one of the suggestions below. No row was invented.`,
+    head: (q, c, w) => `${c} sessions for “${q}” · ${w}.`,
+    allDays: 'all days',
+    venue: 'Venue', org: 'Organiser', terms: 'Matched terms',
+    footer: 'Every row comes from a database record; times, rooms and links are never generated.',
+    limits: 'Published programme subset only · times as printed (Antalya, UTC+3) · not verified on site · independent artefact, not a UNFCCC product, not endorsed',
+  },
+  fa: {
+    none: (q, n) => `برای «${q}» در این پایگاه داده چیزی پیدا نشد. این پایگاه فقط برنامه‌های منتشرشده را دارد (۴ منبع · ${n} نشست · ۹ تا ۱۹ نوامبر ۲۰۲۶). موضوع را گسترده‌تر کنید، تاریخ را بردارید یا یکی از پیشنهادهای زیر را بزنید. هیچ ردیفی ساخته نشده است.`,
+    head: (q, c, w) => `${c} نشست برای «${q}» · ${w}.`,
+    allDays: 'همهٔ روزها',
+    venue: 'مکان', org: 'برگزارکننده', terms: 'واژه‌های منطبق',
+    footer: 'هر ردیف از یک رکورد پایگاه داده می‌آید؛ ساعت، سالن و لینک ساخته نمی‌شود.',
+    limits: 'فقط زیرمجموعهٔ برنامهٔ منتشرشده · ساعت‌ها همان‌گونه که چاپ شده (آنتالیا، UTC+3) · در محل بررسی نشده · اثر مستقل، محصول UNFCCC نیست، تأیید نشده',
+  },
+};
+function compose(q, res, lang) {
+  const L = T[lang] || T.en;
   const { rows, intent, terms, empty } = res;
-  if (empty) {
-    return `“${q}” için bu veritabanında eşleşme yok. Veritabanı yalnızca yayınlanmış programları ` +
-      `kapsıyor (4 kaynak · ${KB.stats.rows} oturum · 9–19 Kasım 2026). Konuyu genişletin, tarihi kaldırın ` +
-      `veya aşağıdaki başlıklardan birine dokunun. Uydurma sonuç üretilmedi. / No match — nothing invented.`;
-  }
-  const when = intent.dates.length ? intent.dates.join(', ') : 'tüm günler';
+  if (empty) return L.none(q, KB.stats.rows);
+  const when = intent.dates.length ? intent.dates.join(', ') : L.allDays;
   const venues = [...new Set(rows.map(r => r.venue).filter(Boolean))].slice(0, 3).join(' · ');
   const orgs = [...new Set(rows.map(r => r.organiser).filter(Boolean))].slice(0, 2)
     .map(o => (o.length > 46 ? o.slice(0, 43) + '…' : o)).join(' · ');
-  const parts = [`“${q}” için ${rows.length} oturum · ${when}.`];
-  if (venues) parts.push(`Mekân: ${venues}.`);
-  if (orgs) parts.push(`Düzenleyici: ${orgs}.`);
-  if (terms.length) parts.push(`Eşleşen terimler: ${terms.slice(0, 8).join(', ')}.`);
-  parts.push('Her satır bir veritabanı kaydından gelir; saat, salon ve link uydurulmaz.');
+  const parts = [L.head(q, rows.length, when)];
+  if (venues) parts.push(`${L.venue}: ${venues}.`);
+  if (orgs) parts.push(`${L.org}: ${orgs}.`);
+  if (terms.length) parts.push(`${L.terms}: ${terms.slice(0, 8).join(', ')}.`);
+  parts.push(L.footer);
   return parts.join(' ');
 }
+
+const normLang = v => (v && ['tr', 'en', 'fa'].includes(String(v).toLowerCase())) ? String(v).toLowerCase() : 'en';
 
 const CORS = {
   'access-control-allow-origin': '*',
   'access-control-allow-methods': 'GET,POST,OPTIONS',
   'access-control-allow-headers': 'content-type',
 };
-const LIMITS = 'Published programme subset only · times as printed (Antalya, UTC+3) · '
-  + 'not verified on site · independent artefact, not a UNFCCC product, not endorsed';
-
-function payload(q, res) {
+function payload(q, res, lang) {
+  const L = T[lang] || T.en;
   return {
-    engine: 'retrieval+kg', q, intent: res.intent, usedTerms: res.terms,
-    answer: compose(q, res), results: res.rows, suggest: res.suggest,
-    limits: LIMITS, stats: KB.stats,
+    engine: 'retrieval+kg', lang: T[lang] ? lang : 'en', q, intent: res.intent, usedTerms: res.terms,
+    answer: compose(q, res, lang), results: res.rows, suggest: res.suggest,
+    limits: L.limits, stats: KB.stats,
   };
 }
 
@@ -207,7 +230,7 @@ export async function onRequestGet({ request }) {
     date: u.searchParams.get('date'), timeFrom: u.searchParams.get('timeFrom'),
     timeTo: u.searchParams.get('timeTo'),
   });
-  return new Response(JSON.stringify(payload(q, res)), {
+  return new Response(JSON.stringify(payload(q, res, normLang(u.searchParams.get('lang')))), {
     headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=60', ...CORS },
   });
 }
@@ -217,7 +240,7 @@ export async function onRequestPost({ request }) {
   try { opt = await request.json(); } catch { /* empty body */ }
   const q = (opt.q || '').toString().slice(0, 300);
   const res = search(q, opt);
-  return new Response(JSON.stringify(payload(q, res)), {
+  return new Response(JSON.stringify(payload(q, res, normLang(opt.lang))), {
     headers: { 'content-type': 'application/json; charset=utf-8', ...CORS },
   });
 }

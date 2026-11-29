@@ -105,3 +105,17 @@ The site now has **three entry points**:
 `VIDEO_UN_SUGGESTIONS_TR.mp4`, `ATIKOVA_COP31_PACK_FA.zip` are **symlinks** to `../` so the local
 preview resolves them without duplicating ~50 MB. A static host will not follow them — copy the files
 in if you want those download links to work publicly.
+
+
+---
+
+## Custom domain + AI search (29 Nov 2026)
+
+- **Live:** https://cop31-ai.atikova.com (Pages project `atikova-cop31-municipal`, zone `atikova.com`, CNAME `cop31-ai` → `atikova-cop31-municipal.pages.dev`, proxied).
+- Domain status may show `pending` for a few minutes while the cert is issued; the `.pages.dev` URL is always stable.
+- **Functions:** `/api/ask` (retrieval + KG, TR/EN) and `/api/feedback` (KV-backed 👍/👎 + notes).
+- **KV binding:** namespace `atikova_cop31_feedback`, binding name `FEEDBACK_KV`, declared in `wrangler.toml`.
+  Deterministic deploy:
+  `npx wrangler pages deploy --project-name=atikova-cop31-municipal --branch=main`
+  (run **inside** this folder with `wrangler.toml` present; passing a directory argument drops the binding).
+- Rebuild the index after any data change: `python3 ../rag/build_db.py && python3 ../rag/build_kg.py && python3 ../rag/build_site_page.py`.
