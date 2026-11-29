@@ -86,15 +86,19 @@ The site now has **three entry points**:
 **Rule:** the investor deck (`COP31_Pavilion_Presentation.pptx`) is never handed to a municipality, and
 `MUNICIPALITY_*.pdf` is never handed to an investor.
 
-### Deploy status (honest)
-- **No credential exists in this workspace**: no Cloudflare API token, no wrangler config, no
-  `CLOUDFLARE_API_TOKEN` environment variable, no connected deploy app. **Nothing was deployed.**
-- The site is served live from this sandbox at the preview URL the user was given
-  (`https://8080-<sandbox-id>.e2b.app`) — that is a running preview, **not** a public deployment.
-- To publish: create your own scoped token (Cloudflare Pages: Edit), then run
-  `npx wrangler pages deploy . --project-name=cop31-atikova` from this folder.
-- `COP31_atikova_subdomain_site.zip` is **not kept in the workspace** (size cap). Regenerate it with
-  `python3 /home/user/cop31/news/build_site.py`, which also skips symlinked media and files > 6 MB.
+### Deploy status — DEPLOYED (11 Nov 2026)
+- **Cloudflare Pages (production):** https://atikova-cop31-municipal.pages.dev
+- **GitHub repository:** https://github.com/Websites-by-AI/atikova-cop31-municipal (public, org `Websites-by-AI`)
+- **GitHub Pages mirror:** https://websites-by-ai.github.io/atikova-cop31-municipal/
+- Cloudflare strips `.html`: `/municipality.html` 308-redirects to `/municipality`.
+- Deploy used the user-supplied Cloudflare API token **in memory only** via
+  `npx wrangler pages deploy`. **No token, key or secret is stored in this folder, in the repo, or in any file here.**
+- The sandbox preview (`https://8080-<sandbox-id>.e2b.app`) remains the local working copy.
+- Repo is **not** linked to Cloudflare Pages for auto-build; redeploy is manual:
+  `npx wrangler pages deploy . --project-name=atikova-cop31-municipal`
+- `COP31_atikova_subdomain_site.zip` is **not kept in the workspace** (size cap). Regenerate with
+  `python3 /home/user/cop31/news/build_site.py` (skips symlinked media and files > 6 MB).
+- **Revoke/rotate every credential pasted into chat** — treat them as public from now on.
 
 ### Symlinks in this folder
 `PODCAST_EN_v2.mp3`, `PODCAST_UN_SUGGESTIONS_TR.mp3`, `VIDEO_INTRO_EN_v2.mp4`, `VIDEO_TR_2026.mp4`,
