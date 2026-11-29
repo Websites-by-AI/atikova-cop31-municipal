@@ -231,8 +231,8 @@ const I18N = {
  'ftag':'آنچه دیده نمی‌شود را به ارزش تبدیل می‌کنیم.','fabout':'یک اقدام مستقل برای COP31 آنتالیا: داده، جمع‌آوری و پایلوت قابل اندازه‌گیری. این زیردامنه برنامه‌های منتشرشده را با نیت جست‌وجو می‌کند.',
  'flegal':'پژوهش مستقل · محصول UNFCCC نیست · تأیید نشده · در هیچ نشستی حضور نداشته · داده شخصی ندارد · هر ردیف لینک منبع دارد.'}
 };
-let LANG = (new URLSearchParams(location.search).get('lang') || 'tr').toLowerCase();
-if (!I18N[LANG]) LANG = 'tr';
+let LANG = (new URLSearchParams(location.search).get('lang') || (navigator.language || 'tr').slice(0,2)).toLowerCase();
+if (!I18N[LANG]) LANG = (LANG === 'az' || LANG === 'tr') ? 'tr' : 'en';
 function apply(){
   document.documentElement.lang = LANG;
   document.documentElement.dir = LANG === 'fa' ? 'rtl' : 'ltr';
