@@ -6,7 +6,34 @@
 //   GET  /api/ask?q=metan&k=6
 //   POST /api/ask  {"q":"atık finansmanı 11 kasım sabah","k":6,"date":"2026-11-11","timeFrom":"06:00","timeTo":"12:30"}
 
-import { KB } from '../_lib/kb.js';
+import { getKB } from '../_lib/kb.js';
+
+// the index is a static asset (/data/kb.json): loaded once per isolate, then cached
+let KB = null;
+async function ensureKB(env, request) {
+  if (!KB) {
+    KB = await getKB(env, request);
+    LEX = KB.lex || {};
+    NULLS = new Set(KB.nulls || []);
+  }
+  return KB;
+}
+
+// packed postings: "1a3B,7C"  →  row index in base36 (lowercase) + weight bucket letter A..I
+const PARSED = new Map();
+function postings(term) {
+  const packed = KB.postings[term];
+  if (!packed) return null;
+  const hit = PARSED.get(term);
+  if (hit) return hit;
+  const out = [];
+  for (const chunk of packed.split(',')) {
+    const w = chunk.charCodeAt(chunk.length - 1) - 64;
+    out.push([parseInt(chunk.slice(0, -1), 36), w]);
+  }
+  PARSED.set(term, out);
+  return out;
+}
 
 const STOP = new Set(('a an the of and or for on in at to with from by about into over under is are was ' +
   'were be been what which who whom whose when where why how show find me list give tell any all please ' +
@@ -20,7 +47,7 @@ const fold = s => (s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u0
   .replace(/ı/g, 'i').replace(/ş/g, 's').replace(/ğ/g, 'g').replace(/ç/g, 'c')
   .replace(/ö/g, 'o').replace(/ü/g, 'u');
 
-const NULLS = new Set(KB.nulls || []);
+let NULLS = new Set();
 const TR_SUFFIX = ['lari','leri','lar','ler','nin','nun','dan','den','tan','ten','nda','nde','ini','unu',
                    'yi','yu','ya','ye','in','un','in','i','u','e','a','ı','nin','sı','si','su','sü'];
 function trStem(t) {
@@ -32,7 +59,7 @@ function trStem(t) {
   }
   return t;
 }
-const LEX = KB.lex || {};
+let LEX = {};
 
 function toks(s) {
   return [...new Set(fold(s).split(/[^a-z0-9]+/)
@@ -51,7 +78,9 @@ function expandTerms(q) {
     }
   };
   for (const [tr, ens] of Object.entries(LEX)) {
-    if (tr.length > 2 && f.includes(tr)) for (const e of ens) add(e, 1.0);
+    if (tr.length <= 2) continue;
+    const re = new RegExp('(^|[^a-z0-9])' + tr.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![a-z0-9])');
+    if (re.test(f)) for (const e of ens) add(e, 1.0);
   }
   for (const raw of toks(q)) {
     const t = trStem(raw);
@@ -101,6 +130,17 @@ function parseIntent(q, opt = {}) {
   return it;
 }
 
+function rowOf(i) {
+  const r = KB.rows[i];
+  const official = /zero waste forum|türkiye pavilion|un türkiye pavilion/i.test(KB.S[r[12]] || '');
+  return {
+    id: i, title: r[1], date: r[2], start: r[3], end: r[4],
+    venue: KB.V[r[5]] || KB.P[r[6]], pavilion: KB.P[r[6]], organiser: KB.O[r[7]],
+    link: r[8], type: KB.T[r[9]], speakers: r[10], topics: r[11],
+    source: KB.S[r[12]], zone: r[13], tier: official ? 'official' : 'aggregated',
+  };
+}
+
 function search(q, opt = {}) {
   const it = parseIntent(q, opt);
   const k = Math.min(Math.max(+opt.k || 10, 1), 40);
@@ -110,18 +150,16 @@ function search(q, opt = {}) {
   const add = (i, v) => scores.set(i, (scores.get(i) || 0) + v);
 
   for (const { term, weight } of terms) {
-    const p = KB.postings[term];
+    const p = postings(term);
     if (!p) continue;
-    const df = Object.keys(p).length;
-    const idf = Math.log(1 + N / Math.max(1, df));
-    for (const [i, w] of Object.entries(p)) add(+i, w * idf * weight);
-    // graph expansion: topic-cluster siblings at low weight
+    const idf = Math.log(1 + N / Math.max(1, p.length));
+    for (const [i, w] of p) add(i, w * idf * weight * 0.34);
     const rel = (KB.expand[term] || []).filter(x => x.length > 2);
     for (const r of rel.slice(0, 4)) {
-      const pr = KB.postings[r];
+      const pr = postings(r);
       if (!pr) continue;
-      const idfr = Math.log(1 + N / Math.max(1, Object.keys(pr).length));
-      for (const [i, w] of Object.entries(pr)) add(+i, w * idfr * 0.22);
+      const idfr = Math.log(1 + N / Math.max(1, pr.length));
+      for (const [i, w] of pr) add(i, w * idfr * 0.22 * 0.34);
     }
   }
 
@@ -130,9 +168,11 @@ function search(q, opt = {}) {
     let bonus = 0;
     if (it.dates.length && it.dates.includes(r[2])) bonus += 3.0;
     if (it.timeFrom && r[3] && r[3] >= it.timeFrom && r[3] <= (it.timeTo || '23:59')) bonus += 1.3;
-    if (it.pavilion && fold(r[6]).includes(fold(it.pavilion))) bonus += 2.5;
-    const t = fold(r[1]);
-    for (const { term } of terms) if (t.includes(term)) bonus += 0.7;
+    if (it.pavilion && fold(KB.P[r[6]]).includes(fold(it.pavilion))) bonus += 2.5;
+    if (it.zone && fold(r[13] || '').includes(fold(it.zone))) bonus += 1.2;
+    const hay = fold(r[1] + ' ' + r[11] + ' ' + (KB.O[r[7]] || ''));
+    for (const { term } of terms) if (hay.includes(term)) bonus += 0.7;
+    if (r[12] !== undefined && /zero waste forum|türkiye pavilion|un türkiye pavilion/i.test(KB.S[r[12]] || '')) bonus += 0.25;
     return { i, score: s / Math.max(1, terms.length) + bonus };
   });
 
@@ -141,20 +181,13 @@ function search(q, opt = {}) {
     if (onDate.length) out = onDate;
   }
   if (it.pavilion) {
-    const inPav = out.filter(x => fold(KB.rows[x.i][6]).includes(fold(it.pavilion)));
+    const inPav = out.filter(x => fold(KB.P[KB.rows[x.i][6]]).includes(fold(it.pavilion)));
     if (inPav.length) out = inPav;
   }
-  out.sort((a, b) => b.score - a.score);
+  out.sort((a, b) => b.score - a.score || String(KB.rows[a.i][2]).localeCompare(String(KB.rows[b.i][2])));
 
   const empty = !out.length;
-  const rows = out.slice(0, k).map(({ i, score }) => {
-    const r = KB.rows[i];
-    return {
-      id: i, title: r[1], date: r[2], start: r[3], end: r[4],
-      venue: r[5] || r[6], pavilion: r[6], organiser: r[7], link: r[8], source: r[9],
-      type: r[10], speakers: r[11], score: Math.round(score * 100) / 100,
-    };
-  });
+  const rows = out.slice(0, k).map(({ i, score }) => ({ ...rowOf(i), score: Math.round(score * 100) / 100 }));
   const suggest = empty ? Object.entries(KB.topic_counts || {})
     .sort((a, b) => b[1] - a[1]).slice(0, 8).map(([t, c]) => ({ topic: t, n: c })) : [];
   return { intent: it, terms: terms.map(x => x.term), rows, empty, suggest };
@@ -162,7 +195,7 @@ function search(q, opt = {}) {
 
 const T = {
   tr: {
-    none: (q, n) => `“${q}” için bu veritabanında eşleşme yok. Veritabanı yalnızca yayınlanmış programları kapsıyor (4 kaynak · ${n} oturum · 9–19 Kasım 2026). Konuyu genişletin, tarihi kaldırın veya aşağıdaki başlıklardan birine dokunun. Uydurma satır üretilmedi.`,
+    none: (q, n, src, span) => `“${q}” için bu veritabanında eşleşme yok. Veritabanı yalnızca yayınlanmış programları kapsıyor (${src} kaynak · ${n} oturum · ${span}). Konuyu genişletin, tarihi kaldırın veya aşağıdaki başlıklardan birine dokunun. Uydurma satır üretilmedi.`,
     head: (q, c, w) => `“${q}” için ${c} oturum · ${w}.`,
     allDays: 'tüm günler',
     venue: 'Mekân', org: 'Düzenleyici', terms: 'Eşleşen terimler',
@@ -170,7 +203,7 @@ const T = {
     limits: 'Yalnızca yayınlanmış program alt kümesi · saatler basıldığı gibi (Antalya, UTC+3) · sahada doğrulanmadı · bağımsız çalışma, UNFCCC ürünü değil, onay yok',
   },
   en: {
-    none: (q, n) => `No match for “${q}” in this database. It covers published programmes only (4 sources · ${n} sessions · 9–19 Nov 2026). Broaden the topic, drop the date, or tap one of the suggestions below. No row was invented.`,
+    none: (q, n, src, span) => `No match for “${q}” in this database. It covers published programmes only (${src} sources · ${n} sessions · ${span}). Broaden the topic, drop the date, or tap one of the suggestions below. No row was invented.`,
     head: (q, c, w) => `${c} session${c === 1 ? '' : 's'} for “${q}” · ${w}.`,
     allDays: 'all days',
     venue: 'Venue', org: 'Organiser', terms: 'Matched terms',
@@ -178,7 +211,7 @@ const T = {
     limits: 'Published programme subset only · times as printed (Antalya, UTC+3) · not verified on site · independent artefact, not a UNFCCC product, not endorsed',
   },
   fa: {
-    none: (q, n) => `برای «${q}» در این پایگاه داده چیزی پیدا نشد. این پایگاه فقط برنامه‌های منتشرشده را دارد (۴ منبع · ${n} نشست · ۹ تا ۱۹ نوامبر ۲۰۲۶). موضوع را گسترده‌تر کنید، تاریخ را بردارید یا یکی از پیشنهادهای زیر را بزنید. هیچ ردیفی ساخته نشده است.`,
+    none: (q, n, src, span) => `برای «${q}» در این پایگاه داده چیزی پیدا نشد. این پایگاه فقط برنامه‌های منتشرشده را دارد (${src} منبع · ${n} نشست · ${span}). موضوع را گسترده‌تر کنید، تاریخ را بردارید یا یکی از پیشنهادهای زیر را بزنید. هیچ ردیفی ساخته نشده است.`,
     head: (q, c, w) => `${c} نشست برای «${q}» · ${w}.`,
     allDays: 'همهٔ روزها',
     venue: 'مکان', org: 'برگزارکننده', terms: 'واژه‌های منطبق',
@@ -189,7 +222,8 @@ const T = {
 function compose(q, res, lang) {
   const L = T[lang] || T.en;
   const { rows, intent, terms, empty } = res;
-  if (empty) return L.none(q, KB.stats.rows);
+  if (empty) return L.none(q, KB.stats.rows, KB.stats.sources,
+    (KB.stats.first && KB.stats.last) ? `${KB.stats.first} … ${KB.stats.last}` : 'Nov 2026');
   const when = intent.dates.length ? intent.dates.join(', ') : L.allDays;
   const venues = [...new Set(rows.map(r => r.venue).filter(Boolean))].slice(0, 3).join(' · ');
   const short = o => {
@@ -225,7 +259,8 @@ export async function onRequestOptions() {
   return new Response(null, { status: 204, headers: CORS });
 }
 
-export async function onRequestGet({ request }) {
+export async function onRequestGet({ request, env }) {
+  await ensureKB(env, request);
   const u = new URL(request.url);
   const q = u.searchParams.get('q') || '';
   const res = search(q, {
@@ -238,7 +273,8 @@ export async function onRequestGet({ request }) {
   });
 }
 
-export async function onRequestPost({ request }) {
+export async function onRequestPost({ request, env }) {
+  await ensureKB(env, request);
   let opt = {};
   try { opt = await request.json(); } catch { /* empty body */ }
   const q = (opt.q || '').toString().slice(0, 300);
