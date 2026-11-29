@@ -171,7 +171,7 @@ const T = {
   },
   en: {
     none: (q, n) => `No match for “${q}” in this database. It covers published programmes only (4 sources · ${n} sessions · 9–19 Nov 2026). Broaden the topic, drop the date, or tap one of the suggestions below. No row was invented.`,
-    head: (q, c, w) => `${c} sessions for “${q}” · ${w}.`,
+    head: (q, c, w) => `${c} session${c === 1 ? '' : 's'} for “${q}” · ${w}.`,
     allDays: 'all days',
     venue: 'Venue', org: 'Organiser', terms: 'Matched terms',
     footer: 'Every row comes from a database record; times, rooms and links are never generated.',
@@ -192,8 +192,11 @@ function compose(q, res, lang) {
   if (empty) return L.none(q, KB.stats.rows);
   const when = intent.dates.length ? intent.dates.join(', ') : L.allDays;
   const venues = [...new Set(rows.map(r => r.venue).filter(Boolean))].slice(0, 3).join(' · ');
-  const orgs = [...new Set(rows.map(r => r.organiser).filter(Boolean))].slice(0, 2)
-    .map(o => (o.length > 46 ? o.slice(0, 43) + '…' : o)).join(' · ');
+  const short = o => {
+    const base = String(o).split(' (')[0].trim();          // drop parenthetical notes
+    return base.length > 46 ? base.slice(0, 43).replace(/[\s,;:-]+$/, '') + '…' : base;
+  };
+  const orgs = [...new Set(rows.map(r => r.organiser).filter(Boolean))].slice(0, 2).map(short).join(' · ');
   const parts = [L.head(q, rows.length, when)];
   if (venues) parts.push(`${L.venue}: ${venues}.`);
   if (orgs) parts.push(`${L.org}: ${orgs}.`);
