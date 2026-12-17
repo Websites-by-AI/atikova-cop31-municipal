@@ -20,7 +20,7 @@ function clean(s, n) {
   return (s === undefined || s === null) ? '' : String(s).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   let b = {};
   try { b = await request.json(); } catch { /* ignore */ }
   const ev = {
@@ -40,7 +40,28 @@ export async function onRequestPost({ request, env }) {
       stored = true;
     } catch { stored = false; }
   }
-  return new Response(JSON.stringify({ ok: true, stored, note: stored ? '' :
+
+  // --- forward to the Atikova intake agent (queue only: nothing is sent to anyone) ---
+  // Only feedback that carries free text becomes a triaged request. A bare vote stays here.
+  // Fire-and-forget: a slow or down agent can never slow down or fail the visitor's vote.
+  const AGENT = (env && env.AGENT_INTAKE_URL) || 'https://autonomous.atikova.com/api/requests';
+  let forwarded = false;
+  if (ev.comment && ev.comment.trim().length >= 8) {
+    const payload = {
+      text: `[cop31-ai feedback · vote=${ev.vote} · query="${ev.q}"] ${ev.comment}`.slice(0, 2000),
+      source: 'web:cop31-ai',
+      locale: /[\u0600-\u06FF]/.test(ev.comment) ? 'fa' : 'tr',
+      ref: ev.page || null,
+    };
+    const p = fetch(AGENT, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(payload),
+    }).then(() => { forwarded = true; }).catch(() => {});
+    if (typeof waitUntil === 'function') waitUntil(p);   // Pages Function context
+    else { try { await p; } catch { /* never surface */ } }
+  }
+  return new Response(JSON.stringify({ ok: true, stored, forwarded, note: stored ? '' :
     'No KV binding configured — event not persisted (nothing is sent to any third party).' }), {
     headers: { 'content-type': 'application/json', 'cache-control': 'no-store',
                'access-control-allow-origin': '*' },
